@@ -1,254 +1,175 @@
-# ``NACC (NA Cleantime Calculator)``
+# NACC (NA Cleantime Calculator)
 
-![The Project Icon](icon.png)
+![NACC app icon](icon.png)
 
-## Overview
+NACC is a free app for members of Narcotics Anonymous. Enter your cleandate to see your cleantime and the keytags and medallions you’ve earned. NACC is written by NA members and operates independently of Narcotics Anonymous and Narcotics Anonymous World Services.
 
-This is a simple "cleantime calculator" app, for NA members (It is not associated with [Narcotics Anonymous World Services](https://na.org), or NA, as a whole. It is simply a tool, written for NA members, by NA members).
+## Get the app
 
-## Get The App
+NACC is available for iPhone, iPad, compatible Macs, and Apple Watch. It requires iOS or iPadOS 17 or later on iPhone and iPad, and watchOS 10 or later on Apple Watch. [App Store listing and compatibility](https://apps.apple.com/us/app/nacc/id452299196)
 
-### Get the application, itself
+[![Download on the App Store](img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg)](https://apps.apple.com/us/app/nacc/id452299196)
 
-|The app is available for free, from the iOS/iPadOS/MacOS Apple App Store|
-|:--:|
-|[![Apple App Store Badge](img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg)](https://apps.apple.com/us/app/nacc/id452299196)|
+- [User guide](https://littlegreenviper.com/portfolio/nacc/)
+- [Technical documentation](https://littlegreenviper.github.io/NACC/)
+- [Changelog](CHANGELOG.md)
 
-### Get the source code
+## Using NACC
 
-|The Source Is Available, As [MIT-licensed](https://opensource.org/licenses/MIT) Open-Source Code, on GitHub|
-|:--:|
-|[![Octocat](img/Octocat.png)](https://github.com/LittleGreenViper/NACC)|
+Screenshots show NACC 8.0.1 on an iPhone 18 Pro Max simulator with an example cleandate.
 
-### Read All About It
+### Set your cleandate
 
-- [Complete Technical Documentation is Available on GitHub](https://littlegreenviper.github.io/NACC/)
+On the main NACC screen, tap **Select Your Cleandate** or the cleantime report to open the date picker. The report updates as you change the date. Tap **Done** to close the picker. NACC remembers your cleandate.
 
-- [Complete User Documentation is Available on the Little Green Viper Software Development LLC Web Site](https://littlegreenviper.com/portfolio/nacc/)
+The main screen shows the report and your latest earned award. Touch and hold the report to **Copy Report**.
 
-## Basic Operation
+| First launch · Light | First launch · Dark |
+| :---: | :---: |
+| ![NACC main screen with no cleandate set in light mode](img/Image01.png) | ![NACC main screen with no cleandate set in dark mode](img/Image02.png) |
 
-### The Initial ("My Cleantime") Screen
+| Cleantime report · Light | Cleantime report · Dark |
+| :---: | :---: |
+| ![Cleantime report and latest earned medallion in light mode](img/Image06.png) | ![Cleantime report and latest earned medallion in dark mode](img/Image07.png) |
 
-The initial screen that you see, upon starting the app, has a basic "cleantime report" text button. If you select it, a date picker will appear, allowing you to enter a cleandate. Once you have entered a date, the report updates to reflect the new cleandate.
+The picker accepts dates from October 5, 1953 through today. **Today** selects the current date. **Reset** restores the date you started with when you opened the picker. The picker can use wheels when space is limited and always uses wheels when running as an iPad app on Mac.
 
-|Figure 1: The Initial Screen|Figure 2: Dark Mode|
-|:----:|:----:|
-|![Figure 1](img/Image01.png)|![Figure 2](img/Image02.png)|
+| Calendar date picker · Light | Calendar date picker · Dark |
+| :---: | :---: |
+| ![Calendar date picker with the sample cleandate selected in light mode](img/Image03.png) | ![Calendar date picker with the sample cleandate selected in dark mode](img/Image04.png) |
 
-#### Setting A Cleandate
+| Wheel date picker · Light | Wheel date picker · Dark |
+| :---: | :---: |
+| ![Wheel date picker in landscape orientation in light mode](img/Image05.png) | ![Wheel date picker in landscape orientation in dark mode](img/Image05-dark.png) |
 
-|Figure 3: The Date Picker|Figure 4: Dark Mode|
-|:----:|:----:|
-|![Figure 3](img/Image03.png)|![Figure 4](img/Image04.png)|
+### Share or print the report
 
-> NOTE: On some screens, or if the device is rotated, the date picker may show up as "wheels."
+Tap the action button in the upper left of the main screen. Choose **Share My Cleantime** to open the system share sheet with the report text, a link to the cleandate, and an image of the current award when available. The link can open NACC on an installed device or display the keytag strip in a browser. [Example cleantime link](https://nacc.littlegreenviper.com/?2020-03-17)
 
-|Figure 5: The Picker As "Wheels"|
-|:----:|
-|![Figure 5](img/Image05.png)|
+| Share or print options · Light | Share or print options · Dark |
+| :---: | :---: |
+| ![Sheet with Share My Cleantime, Print My Cleantime, and Cancel buttons in light mode](img/Image08.png) | ![Sheet with Share My Cleantime, Print My Cleantime, and Cancel buttons in dark mode](img/Image09.png) |
 
-The app remembers the last date entered.
+| Share sheet · Light | Share sheet · Dark |
+| :---: | :---: |
+| ![System share sheet for the cleantime report in light mode](img/Image10.png) | ![System share sheet for the cleantime report in dark mode](img/Image11.png) |
 
-|Figure 6: After Changing the Date|Figure 7: Dark Mode|
-|:----:|:----:|
-|![Figure 6](img/Image06.png)|![Figure 7](img/Image07.png)|
+Choose **Print My Cleantime** to preview and print a formatted report with the current award.
 
-#### Sharing Your Cleandate
+| Print options · Light | Print options · Dark |
+| :---: | :---: |
+| ![Print options with a preview of the cleantime report in light mode](img/Image12.png) | ![Print options with a preview of the cleantime report in dark mode](img/Image13.png) |
 
-Selecting the "action" button (upper left of the Initial Screen) will allow you to share the report with others, using different apps, like [Messages](https://apps.apple.com/us/app/messages/id1146560473), or [Mail](https://apps.apple.com/us/app/mail/id1108187098), or print out the report.
+### Add an anniversary to Calendar
 
-Upon first selecting the button, you will be presented with an alert, asking you to select what you wish to do.
+Tap the calendar button beside the action button and allow calendar access if prompted. NACC prepares an all-day event starting on your cleandate, repeating annually, with a 9 a.m. alert. Review and save the event in the Calendar editor.
 
-|Figure 8: The Action Selection Alert|Figure 9: Dark Mode|
-|:----:|:----:|
-|![Figure 8](img/Image08.png)|![Figure 9](img/Image09.png)|
+| Calendar event · Light | Calendar event · Dark |
+| :---: | :---: |
+| ![Calendar editor with a yearly NA anniversary event in light mode](img/Image15.png) | ![Calendar editor with a yearly NA anniversary event in dark mode](img/Image16.png) |
 
-##### Sharing Your Cleantime
+### View earned keytags and medallions
 
-If you select "Share My Cleantime," you will be presented with a classic Share Sheet.
+Once you reach 30 days, tap the NACC logo above the report to open **Keytag Array**. Tap the award below the report to open **Keytag Strip** before the first anniversary or **Medallions** once you reach one year. Use the tabs on the **Cleantime Recognition** screen to switch views.
 
-|Figure 10: The Share Sheet|Figure 11: Dark Mode|
-|:----:|:----:|
-|![Figure 10](img/Image10.png)|![Figure 12](img/Image11.png)|
+| Keytag Array · Light | Keytag Array · Dark |
+| :---: | :---: |
+| ![Earned keytags arranged in rows in light mode](img/Image19.png) | ![Earned keytags arranged in rows in dark mode](img/Image20.png) |
 
-This will include [a Universal Link](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app) to the report. This link will either take you to a Web page, showing keytags, or will open the app, setting the date.
+| Keytag Strip · Light | Keytag Strip · Dark |
+| :---: | :---: |
+| ![Earned keytags displayed as a vertical chain in light mode](img/Image21.png) | ![Earned keytags displayed as a vertical chain in dark mode](img/Image22.png) |
 
-[Here is an example _(`https://nacc.littlegreenviper.com/?2010-03-17`)_](https://nacc.littlegreenviper.com/?2010-03-17)
+| Medallions · Light | Medallions · Dark |
+| :---: | :---: |
+| ![Earned medallions arranged in rows in light mode](img/Image23.png) | ![Earned medallions arranged in rows in dark mode](img/Image24.png) |
 
-If you have the app, it will open the app, and set the date to March 17, 2010. If you do not have the app, it will take you to a Web page, showing a keytag strip, denoting the cleantime, and with links to [the app in the App Store](https://littlegreenviper.com/portfolio/nacc/).
+The action button on the recognition screen opens the system share sheet with the displayed image and a link to that tab. Its available actions include saving the image to Photos and printing.
 
-##### Printing the Report
+### About NACC
 
-If you select "Print My Cleantime," you will be presented with a Print Screen.
+Tap the info button in the upper right of the main screen to open **About NACC**. Tap the logo there for the user guide. The links along the bottom open **App Settings**, the **Privacy** policy, and the Little Green Viper **Web Site**.
 
-|Figure 12: The Print Screen|Figure 13: Dark Mode|
-|:----:|:----:|
-|![Figure 12](img/Image12.png)|![Figure 13](img/Image13.png)|
+| About NACC · Light | About NACC · Dark |
+| :---: | :---: |
+| ![About NACC with version information and help links in light mode](img/Image17.png) | ![About NACC with version information and help links in dark mode](img/Image18.png) |
 
+## Widgets and Apple Watch
 
-|Figure 14: The Print Preview|
-|:----:|
-|![Figure 14](img/Image14.png)|
+NACC offers small and medium widgets on iPhone and iPad. Edit a widget to show only the report or to keep showing keytags after you start earning medallions.
 
-#### Setting a Calendar Event
+The Apple Watch app shows the report, the latest award, and a scrollable keytag chain. You can change your cleandate on either the iPhone or the paired Watch. Watch face complications show your cleantime or award, depending on the available space.
 
-Selecting the "calendar" button (just to the right of the Action Button) will allow you to create calendar reminders, every year, starting from the cleandate.
+## URL scheme and Universal Links
 
-It will "pre-populate" an event, with the date as an "all day" starting date, and yearly repeats.
+NACC accepts the following URL formats.
 
-|Figure 15: The Calendar Entry Screen|Figure 16: Dark Mode|
-|:----:|:----:|
-|![Figure 15](img/Image15.png)|![Figure 16](img/Image16.png)|
+```text
+nacc://[?YYYY-MM-DD[/N][&temp]]
+https://nacc.littlegreenviper.com/[?YYYY-MM-DD[/N][&temp]]
+```
 
-### The App Information Screen
+Use an ISO 8601 calendar date such as `2020-03-17`. A dated link opens the main screen and saves the date by default. An optional tab index opens **Cleantime Recognition**.
 
-Selecting the "Info" button (upper right of the Initial Screen) will bring in a screen, displaying information about the app.
+| Index | Tab |
+| --- | --- |
+| `0` | Keytag Array |
+| `1` | Keytag Strip |
+| `2` | Medallions |
 
-|Figure 17: App Information Screen|Figure 18: Dark Mode|
-|:----:|:----:|
-|![Figure 17](img/Image17.png)|![Figure 18](img/Image18.png)|
+For cleantime under 30 days, a tab link opens the main screen. With at least 30 days and less than one year, a Medallions link opens Keytag Array.
 
-The three buttons along the bottom will take you to the app settings panel, in the device's Settings app, the Web site Privacy Policy Page (in Safari), and the main Little Green Viper Software Development LLC Web site, respectively.
+- `nacc://` opens the installed app.
+- `nacc://?1980-09-01` opens the main screen with September 1, 1980 as the cleandate.
+- `nacc://?2020-03-17/0` opens Keytag Array for March 17, 2020.
+- A Universal Link can open NACC on a device with the app installed. In a browser, the page shows the keytag strip and links to the App Store. [Example Keytag Strip link](https://nacc.littlegreenviper.com/?2020-03-17/1)
 
-### The Cleantime Commemoration Tab Screen
+### Temporary cleandates
 
-If you select the cleantime report, it will bring in another screen, that will have three tabs. These tabs will display the cleantime, using keytags or medallions.
+Append `&temp` after a valid date and optional tab index to view another cleandate for the current foreground session while preserving your saved date.
 
-If you have entered a date less than 1 year in the past, then the Medallions tab is not available.
+- `nacc://?1980-09-01&temp` opens a temporary report on the main screen.
+- `nacc://?2020-03-17/1&temp` opens a temporary report on the Keytag Strip tab.
+- A temporary Universal Link can also open a specific tab when NACC handles it. [Example temporary Medallions link](https://nacc.littlegreenviper.com/?2020-03-17/2&temp)
 
-|Figure 19: Keytag Array Tab|Figure 20: Dark Mode|
-|:----:|:----:|
-|![Figure 19](img/Image19.png)|![Figure 20](img/Image20.png)|
+The temporary date applies to navigation, date-picker edits, sharing, printing, and saving images during the session. Opening a share or print sheet keeps the session active. Widgets and Apple Watch continue to use your saved cleandate.
 
-|Figure 21: Keytag Strip Tab|Figure 22: Dark Mode|
-|:----:|:----:|
-|![Figure 21](img/Image21.png)|![Figure 22](img/Image22.png)|
+Backgrounding or quitting NACC ends the temporary session. The app restores your saved date when you return. Opening a dated link without `&temp` ends the temporary session and saves the incoming date.
 
-|Figure 23: Medallion Array Tab|Figure 24: Dark Mode|
-|:----:|:----:|
-|![Figure 23](img/Image23.png)|![Figure 24](img/Image24.png)|
+## Build from source
 
-Selecting the logo (above the report) will take you to the Keytag Array Tab.
+Open [NACC.xcworkspace](NACC.xcworkspace) in Xcode, select **Main App Target**, and run it on an iPhone or iPad simulator. Xcode resolves the Swift package dependencies.
 
-Selecting the keytag/medallion (under the report) will take you to the results as either medallions, or as the array of keytags.
+| Swift package | Minimum version |
+| --- | --- |
+| [LGV_Cleantime](https://github.com/LittleGreenViper/LGV_Cleantime) | 1.5.0 |
+| [LGV_UICleantime](https://github.com/LittleGreenViper/LGV_UICleantime) | 2.6.0 |
+| [RVS_GeneralObserver](https://github.com/RiftValleySoftware/RVS_GeneralObserver) | 1.1.6 |
+| [RVS_Generic_Swift_Toolbox](https://github.com/RiftValleySoftware/RVS_Generic_Swift_Toolbox) | 1.18.1 |
+| [RVS_PersistentPrefs](https://github.com/RiftValleySoftware/RVS_PersistentPrefs) | 1.17.0 |
+| [RVS_UIKit_Toolbox](https://github.com/RiftValleySoftware/RVS_UIKit_Toolbox) | 1.7.6 |
 
-If you select the action button, you will now be able to print the display, share it (and the report), via [Messages](https://apps.apple.com/us/app/messages/id1146560473), or [Mail](https://apps.apple.com/us/app/mail/id1108187098), or save the image into your Photo Library.
+`LGV_UICleantime` supplies the keytag and medallion artwork, English report strings, and privacy manifest through its package resource bundle. NACC supplies its own icons, theme, interface and non-English report strings, and compact Watch complication day counts.
 
-## URL Scheme
+### Localization and accessibility
 
-The app can be opened from other apps (like [Safari](https://apps.apple.com/us/app/safari/id1146562112) or [Mail](https://apps.apple.com/us/app/mail/id1108187098)), using a special URL scheme.
+The project includes English, German, Greek, Spanish, Latin American Spanish, French, Italian, and Brazilian Portuguese resources for the app, Watch app, widgets, complications, Settings, permissions, and Siri intent.
 
-The URL scheme is thus:
+Controls have localized accessibility labels and hints. Reports expose their text as accessibility values, including on image-only widgets and recognition pages. The report and help logo use native buttons for assistive technology and keyboard activation. Calendar editing, sharing, and printing use the system controls.
 
-**`nacc://`**_[?YYYY-MM-DD[/N][&temp]]_
+Run the resource and cleandate checks from the repository root. See the [test guide](Tests/README.md) for validating compiled bundles.
 
-The Universal Link Scheme is:
+```sh
+python3 Tests/validate-localizations.py
+Tests/run-cleandate-tests.sh
+```
 
-**`https://nacc.littlegreenviper.com/`**_[?YYYY-MM-DD[/N][&temp]]_
+### Appearance
 
-_YYYY-MM-DD_ is a standard [ISO 8601 calendar date](https://en.wikipedia.org/wiki/ISO_8601#Calendar_dates) (For example, September first, 1980, is 1980-09-01).
+`Sources/Shared/Resources/Palette.xcassets` supplies the Recovrr palette and branding. The iPhone and iPad app uses light, dark, and increased-contrast backgrounds, adaptive text colors, and the standard Apple system font. The launch screen uses a vector logo derived from `spec/Logo.pdf`. The Watch uses the dark palette, and the iPhone and iPad widget uses the system widget background. Full-color complications use the NACC logo, and tinted Watch faces use the monochrome template and the face’s chosen color.
 
-The earliest date is October 5, 1953 (1953-10-05)
+## License and copyright
 
-_N_ is the numerical index of a tab:
+The code and keytag images are distributed under the [MIT License](LICENSE).
 
-- 0 is Keytag Array
-- 1 is Keytag Strip
-- 2 is Medallions
-
-|Figure 25: URL Entry In Safari|Figure 26: Permission Alert|
-|:----:|:----:|
-|![Figure 25](img/Image25.png)|![Figure 26](img/Image26.png)|
-
-### Temporary Cleandates
-
-Append `&temp` after the date (and optional tab index) to view someone else's cleantime without replacing your saved cleandate:
-
-- [`nacc://?1980-09-01&temp`](nacc://?1980-09-01&temp) opens a temporary report on the main screen.
-- [`nacc://?2020-03-17/1&temp`](nacc://?2020-03-17/1&temp) opens a temporary report on the Keytag Strip tab.
-- [`https://nacc.littlegreenviper.com/?2020-03-17/2&temp`](https://nacc.littlegreenviper.com/?2020-03-17/2&temp) opens a temporary report on the Medallions tab when NACC handles the Universal Link.
-
-The temporary date applies throughout the foreground session, including navigation, date-picker edits, reports, printing, sharing, and saving images. Opening a share or print sheet does not end the temporary session. Your saved cleandate continues to be used by widgets and the Watch.
-
-When the app enters the background or quits, the temporary session ends. Returning to the app restores your own saved cleandate. Opening another dated link without `&temp` ends temporary mode and saves that link's date normally. The `temp` flag requires a valid cleandate; it does nothing by itself.
-
-### Example URL Scheme URLs
-
-(Will only work on a device with NACC installed)
-
-- [`nacc://`](nacc://)
-  This opens the app, but does nothing else.
-
-- [`nacc://?1980-09-01`](nacc://?1980-09-01)
-  This opens the app, and sets the cleantime to September 1st, 1980. It will set to the main screen.
-
-- [`nacc://?2020-03-17/0`](nacc://?2020-03-17/0)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Keytag Array tab.
-
-- [`nacc://?2020-03-17/1`](nacc://?2020-03-17/1)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Vertical Keytag Strip tab.
-
-- [`nacc://?2020-03-17/2`](nacc://?2020-03-17/2)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Medallions tab.
-
-### Example Universal Link URLs
-
-_Will work on any device, but will open the NACC, if it is installed. If not, a simple Web page with the date will be shown, along with instructions for accessing the app on the App Store_
-
-- [`https://nacc.littlegreenviper.com`](https://nacc.littlegreenviper.com)
-  This opens the app, but does nothing else.
-
-- [`https://nacc.littlegreenviper.com/?1980-09-01`](https://nacc.littlegreenviper.com/?1980-09-01)
-  This opens the app, and sets the cleantime to September 1st, 1980. It will set to the main screen.
-
-- [`https://nacc.littlegreenviper.com/?2020-03-17/0`](https://nacc.littlegreenviper.com/?2020-03-17/0)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Keytag Array tab.
-
-- [`https://nacc.littlegreenviper.com/?2020-03-17/1`](https://nacc.littlegreenviper.com/?2020-03-17/1)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Vertical Keytag Strip tab.
-
-- [`https://nacc.littlegreenviper.com/?2020-03-17/2`](https://nacc.littlegreenviper.com/?2020-03-17/2)
-  This opens the app, and sets the cleantime to March 17th, 2020. It will open the commemoration tab screen, to the Medallions tab.
-
-## Watch App
-
-The iOS app has a companion Watch app, with complications.
-
-## Dependencies
-
-The app is dependent upon the following 4 [Great Rift Valley Software Company](https://riftvalleysoftware.com) SPM modules:
-
-- [RVS_GeneralObserver](https://github.com/RiftValleySoftware/RVS_GeneralObserver)
-- [RVS_Generic_Swift_Toolbox](https://github.com/RiftValleySoftware/RVS_Generic_Swift_Toolbox)
-- [RVS_PersistentPrefs](https://github.com/RiftValleySoftware/RVS_PersistentPrefs)
-- [RVS_UIKit_Toolbox](https://github.com/RiftValleySoftware/RVS_UIKit_Toolbox)
-
-It is also dependent upon the following 2 [Little Green Viper Software Development LLC](https://littlegreenviper.com) SPM modules:
-
-- [LGV_Cleantime](https://github.com/LittleGreenViper/LGV_Cleantime)
-- [LGV_UICleantime](https://github.com/LittleGreenViper/LGV_UICleantime)
-
-The minimum package versions are `LGV_Cleantime` 1.5.0, `LGV_UICleantime` 2.6.0, `RVS_GeneralObserver` 1.1.5, `RVS_Generic_Swift_Toolbox` 1.18.0, `RVS_PersistentPrefs` 1.17.0, and `RVS_UIKit_Toolbox` 1.7.5.
-
-`LGV_UICleantime` supplies its own artwork, English report strings, and privacy manifest through its Swift package resource bundle. Do not copy the library's asset catalog into NACC. NACC intentionally overrides the library's report localization keys for its non-English languages; English continues to use the package strings. NACC also supplies its own icons, theme, interface strings, and compact Watch complication day-count strings.
-
-## Localization and accessibility
-
-NACC supports English, German, Greek, Spanish, Latin American Spanish, French, Italian, and Brazilian Portuguese across the iPhone/iPad app, Watch app, widgets, complications, Settings, permission messages, and Siri intent. Standard keytag and medallion artwork comes from `LGV_UICleantime`.
-
-App controls have localized accessibility labels and action hints. Reports expose their text as accessibility values, and image-only widgets and recognition pages expose a spoken report. The report and help logo use native buttons for assistive technology and keyboard activation. The report's context menu retains a localized Copy Report action. System navigation, calendar editing, sharing, and printing controls use the platform's accessibility behavior.
-
-Run `python3 Tests/validate-localizations.py` to check key coverage, duplicate keys, format arguments, report fragments, and string catalogs. Add `--bundle /path/to/NACC.app` (repeat for Watch and extension bundles) to validate the compiled resources as well. Run `Tests/run-cleandate-tests.sh` for date-handling regressions. Device review with VoiceOver remains useful for pronunciation and interaction flow.
-
-## Appearance
-
-`Sources/Shared/Resources/Palette.xcassets` supplies the Recovrr background and accent colors to the iPhone/iPad app, Watch app, widgets, and complications. The background includes light, dark, and increased-contrast variants; text uses adaptive system colors and the standard Apple system font. Watch surfaces use Recovrr's dark palette to match watchOS's light text. `BrandLogo` reuses the revised app icon artwork inside the app and in full-color complications. Launch screens use `LaunchLogo`, derived from `spec/Logo.pdf` with the opaque background fill removed and PDF vector rendering preserved. Tinted Watch faces use the monochrome template and the face's chosen color.
-
-## License And Copyright
-
-The code and keytag images are [MIT license](https://opensource.org/licenses/MIT). Use them as you will.
-
-However, the medallion images are renderings of the standard bronze [NA World Services](https://na.org) (NAWS, Inc.) [cleantime commemoration medallions](https://cart-us.na.org/2-keytags-medallions/medallions-bronze/bronze-medallions-bronze). The design of those medallions is copyrighted by NA World Services.
-
-It is important to treat the intellectual property of NA with respect.
+The medallion images render the standard bronze cleantime medallions. Narcotics Anonymous World Services, Inc. owns the copyright to the medallion designs. [NA World Services bronze medallions](https://cart-us.na.org/2-keytags-medallions-1/medallions-bronze)

@@ -1,6 +1,40 @@
 {
   "warnings": [
-
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACCWatch/NACCWatchAppContentView.swift",
+      "line": 70,
+      "symbol": "NACCWatchAppContentView._ReportDates.start",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACCWatch/NACCWatchAppContentView.swift",
+      "line": 71,
+      "symbol": "NACCWatchAppContentView._ReportDates.end",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACCWatch/NACCWatchAppContentView.swift",
+      "line": 74,
+      "symbol": "NACCWatchAppContentView._today",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACCWatch/NACCWatchAppContentView.swift",
+      "line": 75,
+      "symbol": "NACCWatchAppContentView._renderedDates",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/Shared/Sources/NACCPersistentPrefs.swift",
+      "line": 53,
+      "symbol": "NACCPersistentPrefs.NACCAppGroup.id",
+      "symbol_kind": "source.lang.swift.decl.var.static",
+      "warning": "undocumented"
+    }
   ],
   "source_directory": "/Users/chrismarshall/Developer/LGV/NACC"
 }

@@ -21,7 +21,7 @@
     <header class="header">
       <p class="header-col header-col--primary">
         <a class="header-link" href="../index.html">
-          NACC Intents Doumentation
+          NACC Intents Documentation
         </a>
          (100% documented)
       </p>
@@ -39,14 +39,20 @@
           </a>
         </p>
     
+        <p class="header-col header-col--secondary">
+          <a class="header-link" href="dash-feed://https%3A%2F%2Flittlegreenviper.github.io%2FNACC%2Fintent%2Fdocsets%2FIntents_Target.xml">
+            <img class="header-icon" src="../img/dash.png" alt="Dash"/>
+            Install in Dash
+          </a>
+        </p>
     </header>
 
     <p class="breadcrumbs">
-      <a class="breadcrumb" href="../index.html">Index</a>
+      <a class="breadcrumb" href="../index.html">Intents_Target</a>
       <img class="carat" src="../img/carat.png" alt=""/>
       <a class="breadcrumb" href="../Classes.html">Classes</a>
       <img class="carat" src="../img/carat.png" alt=""/>
-      Intents_Target.NACCShowCleantimeIntentHandler Class Reference
+      NACCShowCleantimeIntentHandler Class Reference
     </p>
 
     <div class="content-wrapper">
@@ -57,28 +63,6 @@
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
                 <a class="nav-group-task-link" href="../Classes/NACCShowCleantimeIntentHandler.html">NACCShowCleantimeIntentHandler</a>
-              </li>
-              <li class="nav-group-task">
-                <a class="nav-group-task-link" href="../Classes/ShowCleantimeIntent.html">ShowCleantimeIntent</a>
-              </li>
-              <li class="nav-group-task">
-                <a class="nav-group-task-link" href="../Classes/ShowCleantimeIntentResponse.html">ShowCleantimeIntentResponse</a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-group-name">
-            <a class="nav-group-name-link" href="../Enums.html">Enumerations</a>
-            <ul class="nav-group-tasks">
-              <li class="nav-group-task">
-                <a class="nav-group-task-link" href="../Enums/ShowCleantimeIntentResponseCode.html">ShowCleantimeIntentResponseCode</a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-group-name">
-            <a class="nav-group-name-link" href="../Protocols.html">Protocols</a>
-            <ul class="nav-group-tasks">
-              <li class="nav-group-task">
-                <a class="nav-group-task-link" href="../Protocols/ShowCleantimeIntentHandling.html">ShowCleantimeIntentHandling</a>
               </li>
             </ul>
           </li>
@@ -92,12 +76,15 @@
               <div class="declaration">
                 <div class="language">
                   
-                  <pre class="highlight swift"><code><span class="kd">class</span> <span class="kt">NACCShowCleantimeIntentHandler</span> <span class="p">:</span> <span class="kt">INExtension</span><span class="p">,</span> <span class="kt"><a href="../Protocols/ShowCleantimeIntentHandling.html">ShowCleantimeIntentHandling</a></span></code></pre>
+                  <pre class="highlight swift"><code><span class="kd">class</span> <span class="kt">NACCShowCleantimeIntentHandler</span> <span class="p">:</span> <span class="kt">INExtension</span><span class="p">,</span> <span class="kt">ShowCleantimeIntentHandling</span></code></pre>
 
                 </div>
               </div>
             <p>This intent will open the app, and set it to the given date. It always opens in the main screen.</p>
 
+              <div class="slightly-smaller">
+                <a href="https://github.com/LittleGreenViper/NACC/blob/master/Sources/NACCIntents/NACCShowCleantimeIntentHandler.swift#L30-L74">Show on GitHub</a>
+              </div>
           </div>
         </section>
 
@@ -125,7 +112,7 @@
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">resolveCleandate</span><span class="p">(</span><span class="k">for</span> <span class="nv">inIntent</span><span class="p">:</span> <span class="kt"><a href="../Classes/ShowCleantimeIntent.html">ShowCleantimeIntent</a></span><span class="p">,</span> <span class="n">with</span> <span class="nv">inCompletion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">INDateComponentsResolutionResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">resolveCleandate</span><span class="p">(</span><span class="k">for</span> <span class="nv">inIntent</span><span class="p">:</span> <span class="kt">ShowCleantimeIntent</span><span class="p">,</span> <span class="n">with</span> <span class="nv">inCompletion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">INDateComponentsResolutionResult</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
 
                         </div>
                       </div>
@@ -160,6 +147,9 @@
                           </tbody>
                         </table>
                       </div>
+                      <div class="slightly-smaller">
+                        <a href="https://github.com/LittleGreenViper/NACC/blob/master/Sources/NACCIntents/NACCShowCleantimeIntentHandler.swift#L39-L50">Show on GitHub</a>
+                      </div>
                     </section>
                   </div>
                 </li>
@@ -183,7 +173,7 @@
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">handle</span><span class="p">(</span><span class="n">intent</span> <span class="nv">inIntent</span><span class="p">:</span> <span class="kt"><a href="../Classes/ShowCleantimeIntent.html">ShowCleantimeIntent</a></span><span class="p">,</span> <span class="n">completion</span> <span class="nv">inCompletion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt"><a href="../Classes/ShowCleantimeIntentResponse.html">ShowCleantimeIntentResponse</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">handle</span><span class="p">(</span><span class="n">intent</span> <span class="nv">inIntent</span><span class="p">:</span> <span class="kt">ShowCleantimeIntent</span><span class="p">,</span> <span class="n">completion</span> <span class="nv">inCompletion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">(</span><span class="kt">ShowCleantimeIntentResponse</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
 
                         </div>
                       </div>
@@ -218,6 +208,9 @@
                           </tbody>
                         </table>
                       </div>
+                      <div class="slightly-smaller">
+                        <a href="https://github.com/LittleGreenViper/NACC/blob/master/Sources/NACCIntents/NACCShowCleantimeIntentHandler.swift#L60-L73">Show on GitHub</a>
+                      </div>
                     </section>
                   </div>
                 </li>
@@ -229,8 +222,8 @@
       </article>
     </div>
     <section class="footer">
-      <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-02-11)</p>
-      <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+      <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-11-27)</p>
+      <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
     </section>
   </body>
 </html>

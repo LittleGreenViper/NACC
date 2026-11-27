@@ -1,6 +1,292 @@
 {
   "warnings": [
-
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 68,
+      "symbol": "NACC_PlainBackButton._dismiss",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 105,
+      "symbol": "NACC_BackNavigationGestures.Controller",
+      "symbol_kind": "source.lang.swift.decl.class",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 106,
+      "symbol": "NACC_BackNavigationGestures.Controller._gestures",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 107,
+      "symbol": "NACC_BackNavigationGestures.Controller._isVisible",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 109,
+      "symbol": "NACC_BackNavigationGestures.Controller.viewDidAppear(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 115,
+      "symbol": "NACC_BackNavigationGestures.Controller.viewWillDisappear(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 120,
+      "symbol": "NACC_BackNavigationGestures.Controller.viewDidDisappear(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 125,
+      "symbol": "NACC_BackNavigationGestures.Controller.installGestures()",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 144,
+      "symbol": "NACC_BackNavigationGestures.Controller.restoreGestures()",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 155,
+      "symbol": "NACC_BackNavigationGestures.PopGestureDelegate._navigationController",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 156,
+      "symbol": "NACC_BackNavigationGestures.PopGestureDelegate.original",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 157,
+      "symbol": "NACC_BackNavigationGestures.PopGestureDelegate.wasEnabled",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 159,
+      "symbol": "NACC_BackNavigationGestures.PopGestureDelegate.init(navigationController:original:wasEnabled:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 165,
+      "symbol": "NACC_BackNavigationGestures.PopGestureDelegate.gestureRecognizerShouldBegin(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_App.swift",
+      "line": 182,
+      "symbol": "ToolbarContent.naccWithoutSharedBackground()",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 30,
+      "symbol": "NACC_DeepLink.date",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 31,
+      "symbol": "NACC_DeepLink.tabIndex",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 32,
+      "symbol": "NACC_DeepLink.isTemporary",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 34,
+      "symbol": "NACC_DeepLink.init(url:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 64,
+      "symbol": "NACC_CleandateSession.selectedDate",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 65,
+      "symbol": "NACC_CleandateSession.isTemporary",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 67,
+      "symbol": "NACC_CleandateSession.dateToSave",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 69,
+      "symbol": "NACC_CleandateSession.init(savedDate:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 73,
+      "symbol": "NACC_CleandateSession.open(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 78,
+      "symbol": "NACC_CleandateSession.selectDate(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 82,
+      "symbol": "NACC_CleandateSession.receiveSavedDate(_:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_CleandateSession.swift",
+      "line": 88,
+      "symbol": "NACC_CleandateSession.endTemporarySession(savedDate:)",
+      "symbol_kind": "source.lang.swift.decl.function.method.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 214,
+      "symbol": "NACC_ChoiceSheet.title",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 215,
+      "symbol": "NACC_ChoiceSheet.message",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 216,
+      "symbol": "NACC_ChoiceSheet.actions",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 244,
+      "symbol": "NACC_ChoiceButton.title",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 245,
+      "symbol": "NACC_ChoiceButton.hint",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 246,
+      "symbol": "NACC_ChoiceButton.role",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 247,
+      "symbol": "NACC_ChoiceButton.action",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 577,
+      "symbol": "NACC_MainContentView._ReportAction.share",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 578,
+      "symbol": "NACC_MainContentView._ReportAction.print",
+      "symbol_kind": "source.lang.swift.decl.enumelement",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_MainContentView.swift",
+      "line": 581,
+      "symbol": "NACC_MainContentView._pendingReportAction",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_ResultDisplayView.swift",
+      "line": 367,
+      "symbol": "NACC_KeytagArrayTabView.image",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_ResultDisplayView.swift",
+      "line": 406,
+      "symbol": "NACC_KeytagStripTabView.image",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/NACC/NACC_ResultDisplayView.swift",
+      "line": 445,
+      "symbol": "NACC_MedallionTabView.image",
+      "symbol_kind": "source.lang.swift.decl.var.instance",
+      "warning": "undocumented"
+    },
+    {
+      "file": "/Users/chrismarshall/Developer/LGV/NACC/Sources/Shared/Sources/NACCPersistentPrefs.swift",
+      "line": 53,
+      "symbol": "NACCPersistentPrefs.NACCAppGroup.id",
+      "symbol_kind": "source.lang.swift.decl.var.static",
+      "warning": "undocumented"
+    }
   ],
   "source_directory": "/Users/chrismarshall/Developer/LGV/NACC"
 }
