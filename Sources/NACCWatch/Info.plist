@@ -8,10 +8,10 @@
 	<false/>
 	<key>UILaunchScreen</key>
 	<dict>
-		<key>UIImageName</key>
-		<string>LaunchLogo</string>
 		<key>UIColorName</key>
 		<string>BackgroundColor-Main</string>
+		<key>UIImageName</key>
+		<string>LaunchLogo</string>
 	</dict>
 	<key>appGroup</key>
 	<string>group.P53V4JS928.org.magshare.NACC</string>
