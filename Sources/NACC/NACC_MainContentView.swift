@@ -84,6 +84,63 @@ struct NACC_ActivityView: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) { }
 }
 
+#if targetEnvironment(macCatalyst)
+/** A live toolbar button supplies the source rect for Catalyst's native share and print popovers. */
+struct NACC_CatalystActionButton: UIViewRepresentable {
+    let label: String
+    let hint: String
+    let action: (SourceButton) -> Void
+
+    final class SourceButton: UIButton {
+        var action: ((SourceButton) -> Void)?
+
+        @objc func activate() { self.action?(self) }
+
+        func presentPopover(_ controller: UIViewController) {
+            controller.modalPresentationStyle = .popover
+            controller.popoverPresentationController?.sourceView = self
+            controller.popoverPresentationController?.sourceRect = .null
+            controller.popoverPresentationController?.permittedArrowDirections = .up
+            self.window?.rootViewController?.present(controller, animated: true)
+        }
+
+        func share(_ items: [Any]) {
+            self.presentPopover(UIActivityViewController(activityItems: items, applicationActivities: nil))
+        }
+    }
+
+    func makeUIView(context: Context) -> SourceButton {
+        let button = SourceButton(type: .custom)
+        // Match the stroke of the adjacent native Mac toolbar items in this custom UIButton.
+        let symbol = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+        button.setImage(UIImage(systemName: "square.and.arrow.up", withConfiguration: symbol), for: .normal)
+        button.tintColor = .label
+        button.addTarget(button, action: #selector(SourceButton.activate), for: .touchUpInside)
+        return button
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: SourceButton, context: Context) -> CGSize? {
+        CGSize(width: 44, height: 44)
+    }
+
+    func updateUIView(_ button: SourceButton, context: Context) {
+        button.action = self.action
+        button.accessibilityLabel = self.label
+        button.accessibilityHint = self.hint
+        button.isEnabled = context.environment.isEnabled
+    }
+}
+#else
+struct NACC_ActionIcon: View {
+    var body: some View {
+        Image(systemName: "square.and.arrow.up")
+            .fontWeight(.light)
+            // The arrow extends above the square. Match the visible height of info.circle.
+            .scaleEffect(0.91)
+    }
+}
+#endif
+
 /* ###################################################################################################################################### */
 // MARK: - Calendar Event Maker View -
 /* ###################################################################################################################################### */
@@ -554,31 +611,18 @@ struct NACC_MainContentView: View {
      */
     private var _calendarIsEnabled: Bool { LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneDayOrMore }
     
-    /* ################################################################## */
-    /**
-     This is set to true, when we want to show the action sheet.
-     */
-    @State private var _showingActions = false
-    
-    /* ################################################################## */
-    /**
-     This is set to true, when we want to show the share sheet.
-     */
-    @State private var _showingShareSheet = false
-    
-    /* ################################################################## */
-    /**
-     These are the items that we'll be sending to the activity sheet.
-     */
-    @State private var _activityItems: [Any] = []
-    
-    /** The report action to perform after the choice sheet closes. */
+    /** The report action chosen from the toolbar. */
     private enum _ReportAction {
         case share
         case print
     }
 
+    #if !targetEnvironment(macCatalyst)
+    @State private var _showingActions = false
+    @State private var _showingShareSheet = false
+    @State private var _activityItems: [Any] = []
     @State private var _pendingReportAction: _ReportAction?
+    #endif
 
     /* ################################################################## */
     /**
@@ -733,7 +777,7 @@ struct NACC_MainContentView: View {
      Prepares the items to be shared in the share sheet.
      We add a Report String, Universal URL, and Medallion/Keytag Image.
      */
-    private func _prepareActivityItems() {
+    private var _reportActivityItems: [Any] {
         var items: [Any] = []
 
         if let url = URL(string: self._urlString) {
@@ -746,7 +790,7 @@ struct NACC_MainContentView: View {
 
         items.append(self._report)
 
-        self._activityItems = items
+        return items
     }
     
     /* ################################################################## */
@@ -759,6 +803,7 @@ struct NACC_MainContentView: View {
         )
     }
 
+    #if !targetEnvironment(macCatalyst)
     /** Waits for the choices sheet to close before presenting the share or print controller. */
     private func _performPendingReportAction() {
         let action = self._pendingReportAction
@@ -774,13 +819,14 @@ struct NACC_MainContentView: View {
             break
         }
     }
+    #endif
 
     /* ################################################################## */
     /**
      Uses a UIPrintPageRenderer to present the standard print UI.
      - parameter inRenderer: The custom renderer we're using.
      */
-    private func _print(using inRenderer: UIPrintPageRenderer) {
+    private func _print(using inRenderer: UIPrintPageRenderer, from source: UIView? = nil) {
         let printInfo = UIPrintInfo(dictionary: nil)
         printInfo.outputType = .photo
         printInfo.jobName = "SLUG-ACC-REPORT-LABEL".localizedVariant
@@ -789,8 +835,47 @@ struct NACC_MainContentView: View {
         controller.printInfo = printInfo
         controller.printPageRenderer = inRenderer
 
-        controller.present(animated: true, completionHandler: nil)
+        if let source {
+            controller.present(from: source.bounds, in: source, animated: true, completionHandler: nil)
+        } else {
+            controller.present(animated: true, completionHandler: nil)
+        }
     }
+
+    private func _reportActions(onSelect: @escaping (_ReportAction?) -> Void) -> some View {
+        NACC_ChoiceSheet(title: "SLUG-ACTIONS-TITLE".localizedVariant) {
+            NACC_ChoiceButton(title: "SLUG-ACTIONS-SHARE".localizedVariant,
+                              hint: "SLUG-ACC-SHARE-HINT".localizedVariant) { onSelect(.share) }
+            NACC_ChoiceButton(title: "SLUG-ACTIONS-PRINT".localizedVariant,
+                              hint: "SLUG-ACC-PRINT-HINT".localizedVariant) { onSelect(.print) }
+            NACC_ChoiceButton(title: "SLUG-CANCEL".localizedVariant,
+                              hint: "SLUG-ACC-CANCEL-HINT".localizedVariant,
+                              role: .cancel) { onSelect(nil) }
+        }
+    }
+
+    #if targetEnvironment(macCatalyst)
+    private func _showReportActions(from source: NACC_CatalystActionButton.SourceButton) {
+        guard let presenter = source.window?.rootViewController else { return }
+        let items = self._reportActivityItems
+        let choices = self._reportActions { [weak presenter, weak source] action in
+            presenter?.dismiss(animated: true) {
+                guard let source, source.window != nil else { return }
+                switch action {
+                case .share: source.share(items)
+                case .print:
+                    if let renderer = self._makePrintRenderer() {
+                        self._print(using: renderer, from: source)
+                    }
+                case nil: break
+                }
+            }
+        }
+        let controller = UIHostingController(rootView: choices.frame(width: 340).fixedSize(horizontal: false, vertical: true))
+        controller.sizingOptions = .preferredContentSize
+        source.presentPopover(controller)
+    }
+    #endif
     
     /* ################################################################## */
     /**
@@ -867,7 +952,9 @@ struct NACC_MainContentView: View {
                                         .resizable()
                                         .scaledToFit()
                                         .frame(width: Self._mainImageWidthInDisplayUnits)
+                                        .contentShape(Rectangle())
                                 }
+                                .buttonStyle(.plain)
                                 .accessibilityLabel("SLUG-ACC-IMAGE-LABEL".localizedVariant)
                                 .accessibilityValue(self._report)
                                 .accessibilityHint("SLUG-ACC-IMAGE".localizedVariant)
@@ -889,15 +976,20 @@ struct NACC_MainContentView: View {
                     if !self.showResult {
                         // The "Action" button
                         ToolbarItem(placement: .navigationBarLeading) {
+                            #if targetEnvironment(macCatalyst)
+                            NACC_CatalystActionButton(label: "SLUG-ACC-ACTION-LABEL".localizedVariant,
+                                                      hint: "SLUG-ACC-ACTION-BUTTON".localizedVariant,
+                                                      action: self._showReportActions)
+                            #else
                             Button {
-                                self._prepareActivityItems()
+                                self._activityItems = self._reportActivityItems
                                 self._showingActions = true
                             } label: {
-                                Image(systemName: "square.and.arrow.up")
-                                    .fontWeight(.light)
+                                NACC_ActionIcon()
                             }
                             .accessibilityLabel("SLUG-ACC-ACTION-LABEL".localizedVariant)
                             .accessibilityHint("SLUG-ACC-ACTION-BUTTON".localizedVariant)
+                            #endif
                         }
                         .naccWithoutSharedBackground()
                         // The calendar button (create an event)
@@ -961,30 +1053,17 @@ struct NACC_MainContentView: View {
                 .navigationDestination(isPresented: self.$_showInfo) { NACC_InfoDisplayView() }
             }
         }
-        // When the action button is hit, we ask the user if they want to share, or print.
+        #if !targetEnvironment(macCatalyst)
         .sheet(isPresented: self.$_showingActions, onDismiss: self._performPendingReportAction) {
-            NACC_ChoiceSheet(title: "SLUG-ACTIONS-TITLE".localizedVariant) {
-                NACC_ChoiceButton(title: "SLUG-ACTIONS-SHARE".localizedVariant,
-                                  hint: "SLUG-ACC-SHARE-HINT".localizedVariant) {
-                    self._pendingReportAction = .share
-                    self._showingActions = false
-                }
-                NACC_ChoiceButton(title: "SLUG-ACTIONS-PRINT".localizedVariant,
-                                  hint: "SLUG-ACC-PRINT-HINT".localizedVariant) {
-                    self._pendingReportAction = .print
-                    self._showingActions = false
-                }
-                NACC_ChoiceButton(title: "SLUG-CANCEL".localizedVariant,
-                                  hint: "SLUG-ACC-CANCEL-HINT".localizedVariant,
-                                  role: .cancel) {
-                    self._showingActions = false
-                }
+            self._reportActions { action in
+                self._pendingReportAction = action
+                self._showingActions = false
             }
         }
-        // If we are shoing the share (activity) sheet, then we set the appropriate state property.
         .sheet(isPresented: self.$_showingShareSheet) {
             NACC_ActivityView(activityItems: self._activityItems)
         }
+        #endif
         .onAppear {
             // If we were opened from a URL that specified a tab, then we immediately open the report screen.
             if .undefined != self.selectedTab {

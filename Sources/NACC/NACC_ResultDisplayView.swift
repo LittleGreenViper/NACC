@@ -36,11 +36,13 @@ struct NACC_ResultDisplayView: View {
      */
     @State private var _renderedImages: [NACC_TabIndexes: UIImage] = [:]
 
+    #if !targetEnvironment(macCatalyst)
     /* ################################################################## */
     /**
      This is set to true, when we want to show the action sheet.
      */
     @State private var _showingShareSheet = false
+    #endif
     
     /* ################################################################## */
     /**
@@ -120,22 +122,30 @@ struct NACC_ResultDisplayView: View {
         .toolbar {
             // The "Action" button
             ToolbarItem(placement: .navigationBarTrailing) {
+                #if targetEnvironment(macCatalyst)
+                NACC_CatalystActionButton(label: "SLUG-ACC-SHARE-IMAGE-LABEL".localizedVariant,
+                                          hint: "SLUG-ACC-TABS-ACTION-BUTTON".localizedVariant) { button in
+                    button.share(self._myActivityItems)
+                }
+                .disabled(nil == self._renderedImages[self.selectedTab])
+                #else
                 Button {
                     self._showingShareSheet = true
                 } label: {
-                    Image(systemName: "square.and.arrow.up")
-                        .fontWeight(.light)
+                    NACC_ActionIcon()
                 }
                 .disabled(nil == self._renderedImages[self.selectedTab])
                 .accessibilityLabel("SLUG-ACC-SHARE-IMAGE-LABEL".localizedVariant)
                 .accessibilityHint("SLUG-ACC-TABS-ACTION-BUTTON".localizedVariant)
+                #endif
             }
             .naccWithoutSharedBackground()
         }
-        // If we are shoing the share (activity) sheet, then we set the appropriate state property.
+        #if !targetEnvironment(macCatalyst)
         .sheet(isPresented: self.$_showingShareSheet) {
             NACC_ActivityView(activityItems: self._myActivityItems)
         }
+        #endif
     }
 }
 
@@ -244,6 +254,8 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
      The indenting, on either side of the displayed image.
      */
     private static let _sideInsetsInDisplayUnits = CGFloat(20)
+
+    @Environment(\.displayScale) private var _displayScale
     
     /* ################################################################## */
     /**
@@ -285,41 +297,22 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
         AppBackground(alignment: nil == self.image ? .center : .top) {
             Group {
                 if let image = self.image {
-                    GeometryReader { proxy in
-                        let availableWidth = proxy.size.width - (Self._sideInsetsInDisplayUnits * 2)
-                        let naturalWidth = image.size.width
-                        let naturalHeight = image.size.height
-                        
-                        // Don't go wider than the image's natural width
-                        let targetWidth = min(availableWidth, naturalWidth)
-                        let aspectRatio = naturalHeight / naturalWidth
-                        let targetHeight = targetWidth * aspectRatio
-                        
-                        ScrollView(.vertical) {
-                            HStack {
-                                Spacer()
-                                Image(uiImage: image)
-                                    .resizable()
-                                    .interpolation(.high)
-                                    .frame(width: targetWidth,
-                                           height: targetHeight
-                                    )
-                                    .padding(.horizontal,
-                                             Self._sideInsetsInDisplayUnits
-                                    )
-                                    .accessibilityLabel(self.accessibilityLabel)
-                                    .accessibilityValue(LGV_UICleantimeDateReportString().naCleantimeText(beginDate: self.selectedDate) ?? "")
-                                Spacer()
-                            }
-                            .padding(.horizontal,
-                                     Self._sideInsetsInDisplayUnits
-                            )
-                            .frame(width: proxy.size.width)
-                        }
-                        .scrollBounceBehavior(.basedOnSize)
-                        .accessibilityLabel(self.accessibilityLabel)
-                        .accessibilityHint("SLUG-ACC-RECOGNITION-SCROLL-HINT".localizedVariant)
+                    // Keep each source pixel at or below one display pixel, even for downsampled composites.
+                    let maximumWidth = image.size.width * min(1, image.scale / self._displayScale)
+                    ScrollView(.vertical) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .interpolation(.high)
+                            .scaledToFit()
+                            .frame(maxWidth: maximumWidth)
+                            .accessibilityLabel(self.accessibilityLabel)
+                            .accessibilityValue(LGV_UICleantimeDateReportString().naCleantimeText(beginDate: self.selectedDate) ?? "")
+                            .padding(.horizontal, Self._sideInsetsInDisplayUnits)
+                            .frame(maxWidth: .infinity)
                     }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .accessibilityLabel(self.accessibilityLabel)
+                    .accessibilityHint("SLUG-ACC-RECOGNITION-SCROLL-HINT".localizedVariant)
                 } else {
                     ProgressView()
                         .progressViewStyle(.circular)
