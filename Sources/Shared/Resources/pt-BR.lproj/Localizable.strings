@@ -40,6 +40,8 @@
 // MARK: CLEANDATE SCREEN
 "SLUG-NO-CLEANDATE-YET"                              = "Nenhuma data de início do tempo limpo foi definida.";
 "SLUG-CLEANDATE-PICKER-TITLE"                        = "Selecione sua data de início do tempo limpo";
+"SLUG-CLEANDATE-MONTH"                               = "Mês";
+"SLUG-CLEANDATE-YEAR"                                = "Ano";
 "SLUG-INITIAL-TITLE"                                 = "NACC";
 "SLUG-URL-STRING"                                    = "https://nacc.littlegreenviper.com/?%@";
 "SLUG-TODAY"                                         = "Hoje";

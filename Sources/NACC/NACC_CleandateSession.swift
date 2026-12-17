@@ -91,3 +91,26 @@ struct NACC_CleandateSession {
         self.selectedDate = inSavedDate
     }
 }
+
+/** The month and year choices for a cleandate, including the partial first and last years. */
+struct NACC_CleandateRange {
+    let dates: ClosedRange<Date>
+    let calendar: Calendar
+
+    var years: ClosedRange<Int> {
+        calendar.component(.year, from: dates.lowerBound)...calendar.component(.year, from: dates.upperBound)
+    }
+
+    func months(in year: Int) -> ClosedRange<Int> {
+        let first = year == years.lowerBound ? calendar.component(.month, from: dates.lowerBound) : 1
+        let last = year == years.upperBound ? calendar.component(.month, from: dates.upperBound) : calendar.standaloneMonthSymbols.count
+        return first...last
+    }
+
+    func date(_ date: Date, setting component: Calendar.Component, to value: Int) -> Date {
+        // Calendar arithmetic keeps the day when possible and shortens it for February and 30-day months.
+        let offset = value - calendar.component(component, from: date)
+        let adjusted = calendar.date(byAdding: component, value: offset, to: date) ?? date
+        return min(max(adjusted, dates.lowerBound), dates.upperBound)
+    }
+}

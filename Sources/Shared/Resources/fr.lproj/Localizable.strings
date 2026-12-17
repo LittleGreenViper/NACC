@@ -40,6 +40,8 @@
 // MARK: CLEANDATE SCREEN
 "SLUG-NO-CLEANDATE-YET"                              = "Aucune date de début d’abstinence n’a été définie.";
 "SLUG-CLEANDATE-PICKER-TITLE"                        = "Choisis ta date de début d’abstinence";
+"SLUG-CLEANDATE-MONTH"                               = "Mois";
+"SLUG-CLEANDATE-YEAR"                                = "Année";
 "SLUG-INITIAL-TITLE"                                 = "NACC";
 "SLUG-URL-STRING"                                    = "https://nacc.littlegreenviper.com/?%@";
 "SLUG-TODAY"                                         = "Aujourd’hui";

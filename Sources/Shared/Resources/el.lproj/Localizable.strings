@@ -40,6 +40,8 @@
 // MARK: CLEANDATE SCREEN
 "SLUG-NO-CLEANDATE-YET"                              = "Δεν έχει οριστεί ημερομηνία διακοπής χρήσης.";
 "SLUG-CLEANDATE-PICKER-TITLE"                        = "Επίλεξε την ημερομηνία διακοπής χρήσης";
+"SLUG-CLEANDATE-MONTH"                               = "Μήνας";
+"SLUG-CLEANDATE-YEAR"                                = "Έτος";
 "SLUG-INITIAL-TITLE"                                 = "NACC";
 "SLUG-URL-STRING"                                    = "https://nacc.littlegreenviper.com/?%@";
 "SLUG-TODAY"                                         = "Σήμερα";

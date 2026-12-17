@@ -108,6 +108,43 @@ final class CleandateSessionTests: XCTestCase {
         XCTAssertEqual(session.dateToSave, permanent.date)
     }
 
+    private func pickerRange() throws -> NACC_CleandateRange {
+        let earliest = try link("nacc://?1953-10-05").date
+        let today = try link("nacc://?2026-03-17").date
+        return NACC_CleandateRange(dates: earliest...today, calendar: Calendar(identifier: .gregorian))
+    }
+
+    func testJumpToMonthAndYearKeepsDay() throws {
+        let range = try pickerRange()
+        let march = range.date(range.dates.upperBound, setting: .year, to: 1980)
+        let september = range.date(march, setting: .month, to: 9)
+        XCTAssertEqual(september, try link("nacc://?1980-09-17").date)
+    }
+
+    func testShortMonthAndLeapDayStayInRequestedMonth() throws {
+        let range = try pickerRange()
+        let january = try link("nacc://?1980-01-31").date
+        let leapDay = range.date(january, setting: .month, to: 2)
+        XCTAssertEqual(leapDay, try link("nacc://?1980-02-29").date)
+        XCTAssertEqual(range.date(leapDay, setting: .year, to: 1981), try link("nacc://?1981-02-28").date)
+        XCTAssertEqual(range.date(january, setting: .month, to: 4), try link("nacc://?1980-04-30").date)
+    }
+
+    func testPickerLimitsPartialYearsAndMonths() throws {
+        let range = try pickerRange()
+        XCTAssertEqual(range.years, 1953...2026)
+        XCTAssertEqual(range.months(in: 1953), 10...12)
+        XCTAssertEqual(range.months(in: 1980), 1...12)
+        XCTAssertEqual(range.months(in: 2026), 1...3)
+        let september = try link("nacc://?1980-09-01").date
+        XCTAssertEqual(range.date(september, setting: .year, to: 1953), range.dates.lowerBound)
+        XCTAssertEqual(range.date(september, setting: .year, to: 2026), range.dates.upperBound)
+        let november = try link("nacc://?1953-11-01").date
+        XCTAssertEqual(range.date(november, setting: .month, to: 10), range.dates.lowerBound)
+        let january = try link("nacc://?2026-01-31").date
+        XCTAssertEqual(range.date(january, setting: .month, to: 3), range.dates.upperBound)
+    }
+
     func testWatchUpdatesStaySeparateFromTemporaryReport() throws {
         let ownDate = try link("nacc://?1980-09-01").date
         let watchDate = try link("nacc://?1990-05-06").date

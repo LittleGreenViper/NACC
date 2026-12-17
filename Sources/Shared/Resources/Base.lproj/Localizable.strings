@@ -43,6 +43,8 @@
 
 "SLUG-NO-CLEANDATE-YET"                         =   "No Cleandate Has Been Set.";
 "SLUG-CLEANDATE-PICKER-TITLE"                   =   "Select Your Cleandate";
+"SLUG-CLEANDATE-MONTH"                          =   "Month";
+"SLUG-CLEANDATE-YEAR"                           =   "Year";
 "SLUG-INITIAL-TITLE"                            =   "NACC";
 "SLUG-URL-STRING"                               =   "https://nacc.littlegreenviper.com/?%@";
 "SLUG-TODAY"                                    =   "Today";

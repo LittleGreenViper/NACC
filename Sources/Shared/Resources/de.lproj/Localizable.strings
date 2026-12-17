@@ -40,6 +40,8 @@
 // MARK: CLEANDATE SCREEN
 "SLUG-NO-CLEANDATE-YET"                              = "Es wurde noch kein Cleandatum festgelegt.";
 "SLUG-CLEANDATE-PICKER-TITLE"                        = "Wähle dein Cleandatum";
+"SLUG-CLEANDATE-MONTH"                               = "Monat";
+"SLUG-CLEANDATE-YEAR"                                = "Jahr";
 "SLUG-INITIAL-TITLE"                                 = "NACC";
 "SLUG-URL-STRING"                                    = "https://nacc.littlegreenviper.com/?%@";
 "SLUG-TODAY"                                         = "Heute";

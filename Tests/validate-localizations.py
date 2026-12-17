@@ -47,9 +47,12 @@ def read_strings(path):
         errors.append(f'{path}: {result.stderr or result.stdout}')
         return {}
     result = json.loads(result.stdout)
-    if path.read_bytes().startswith(b'bplist'):
+    data = path.read_bytes()
+    if data.startswith(b'bplist'):
         return result
-    keys = [json.loads('"' + match[0] + '"') for match in ENTRY.findall(path.read_text())]
+    # Xcode can also compile .strings as UTF-16 text with a byte order mark.
+    encoding = 'utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig'
+    keys = [json.loads('"' + match[0] + '"') for match in ENTRY.findall(data.decode(encoding))]
     duplicates = [key for key, count in Counter(keys).items() if count > 1]
     check(not duplicates, f'{path}: duplicate keys: {duplicates}')
     return result

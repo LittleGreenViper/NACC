@@ -320,6 +320,41 @@ private struct NACC_ChoiceButton: View {
 /* ###################################################################################################################################### */
 // MARK: - Date Picker View -
 /* ###################################################################################################################################### */
+#if targetEnvironment(macCatalyst)
+/** Mac Catalyst's calendar header only offers previous and next month navigation. */
+private struct NACC_CatalystDateMenus: View {
+    @Binding var selectedDate: Date
+    let range: NACC_CleandateRange
+
+    private func _selection(_ component: Calendar.Component) -> Binding<Int> {
+        Binding(get: { self.range.calendar.component(component, from: self.selectedDate) },
+                set: { self.selectedDate = self.range.date(self.selectedDate, setting: component, to: $0) })
+    }
+
+    var body: some View {
+        let year = self._selection(.year)
+        let names = self.range.calendar.standaloneMonthSymbols
+
+        HStack(spacing: 16) {
+            Picker("SLUG-CLEANDATE-MONTH".localizedVariant, selection: self._selection(.month)) {
+                ForEach(self.range.months(in: year.wrappedValue), id: \.self) { month in
+                    Text(names[month - 1])
+                }
+            }
+            Picker("SLUG-CLEANDATE-YEAR".localizedVariant, selection: year) {
+                ForEach(self.range.years.reversed(), id: \.self) { year in
+                    Text(String(year))
+                }
+            }
+        }
+        .pickerStyle(.menu)
+        .fixedSize()
+        // Catalyst can keep stale pop-up titles after Today, Reset, or a jump into a partial year.
+        .id(self.range.calendar.dateComponents([.year, .month], from: self.selectedDate))
+    }
+}
+#endif
+
 /**
  This is a view that we use to allow the user to select a new cleandate.
  
@@ -332,7 +367,7 @@ private struct NACC_ChoiceButton: View {
 struct NACC_PickerPopoverContent: View {
     /* ################################################################## */
     /**
-     This is how much padding is given the top title (on iPhone).
+     This is how much padding is given the sheet title.
      */
     private static let _cleandatePickerTitlePaddingInDisplayUnits = CGFloat(4)
 
@@ -402,42 +437,30 @@ struct NACC_PickerPopoverContent: View {
                             .padding(.horizontal, Self._cleandatePickerTitlePaddingInDisplayUnits)
                     }
                     
+                    let picker = DatePicker("",
+                                            selection: self.$selectedDate,
+                                            in: validDateRange,
+                                            displayedComponents: [.date]
+                    )
+                    .labelsHidden()
+                    .accessibilityLabel("SLUG-ACC-DATEPICKER-LABEL".localizedVariant)
+                    .accessibilityHint("SLUG-ACC-DATEPICKER".localizedVariant)
+
+                    #if targetEnvironment(macCatalyst)
+                    NACC_CatalystDateMenus(selectedDate: self.$selectedDate,
+                                           range: NACC_CleandateRange(dates: validDateRange, calendar: .current))
+                    // Catalyst's Mac idiom doesn't support wheel pickers.
+                    picker.datePickerStyle(.graphical)
+                    #else
                     if ProcessInfo.processInfo.isiOSAppOnMac {
-                        DatePicker("",
-                                   selection: self.$selectedDate,
-                                   in: validDateRange,
-                                   displayedComponents: [.date]
-                        )
-                        .datePickerStyle(.wheel)
-                        .labelsHidden()
-                        .accessibilityLabel("SLUG-ACC-DATEPICKER-LABEL".localizedVariant)
-                        .accessibilityHint("SLUG-ACC-DATEPICKER".localizedVariant)
+                        picker.datePickerStyle(.wheel)
                     } else {
-                        // Graphical if it fits; otherwise wheel
                         ViewThatFits(in: .vertical) {
-                            // Preferred: graphical
-                            DatePicker("",
-                                       selection: self.$selectedDate,
-                                       in: validDateRange,
-                                       displayedComponents: [.date]
-                            )
-                            .datePickerStyle(.graphical)
-                            .labelsHidden()
-                            .accessibilityLabel("SLUG-ACC-DATEPICKER-LABEL".localizedVariant)
-                            .accessibilityHint("SLUG-ACC-DATEPICKER".localizedVariant)
-                            
-                            // Fallback: wheel (more compact)
-                            DatePicker("",
-                                       selection: self.$selectedDate,
-                                       in: validDateRange,
-                                       displayedComponents: [.date]
-                            )
-                            .datePickerStyle(.wheel)
-                            .labelsHidden()
-                            .accessibilityLabel("SLUG-ACC-DATEPICKER-LABEL".localizedVariant)
-                            .accessibilityHint("SLUG-ACC-DATEPICKER".localizedVariant)
+                            picker.datePickerStyle(.graphical)
+                            picker.datePickerStyle(.wheel)
                         }
                     }
+                    #endif
                     
                     // Buttons
                     HStack {
@@ -541,12 +564,16 @@ struct NACC_AdaptivePickerPresentation: ViewModifier {
                             NACC_PickerPopoverContent(selectedDate: $selectedDate, isInPopover: true)
                         }
                 } else {
-                    // iPhone: Use a “half-height” sheet with detents
                     content
                         .sheet(isPresented: $isPresented) {
                             NACC_PickerPopoverContent(selectedDate: $selectedDate)
+                                #if targetEnvironment(macCatalyst)
+                                // Size the Mac sheet to the title, calendar, and buttons from the first presentation.
+                                .fixedSize(horizontal: false, vertical: true)
+                                #else
                                 .presentationDetents(self._screenDetents)
                                 .presentationDragIndicator(.visible)
+                                #endif
                         }
                 }
             #else

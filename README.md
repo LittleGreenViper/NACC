@@ -32,7 +32,11 @@ The main screen shows the report and your latest earned award. Touch and hold th
 | :---: | :---: |
 | ![Cleantime report and latest earned medallion in light mode](img/Image06.png) | ![Cleantime report and latest earned medallion in dark mode](img/Image07.png) |
 
-The picker accepts dates from October 5, 1953 through today. **Today** selects the current date. **Reset** restores the date you started with when you opened the picker. The picker can use wheels when space is limited and always uses wheels when running as an iPad app on Mac.
+The picker accepts dates from October 5, 1953 through today. **Today** selects the current date. **Reset** restores the date you started with when you opened the picker.
+
+On Mac Catalyst, use the **Month** and **Year** menus above the calendar to jump directly to a date. You can also open **Year**, type a year such as `1980`, and press Return. Then select the month and day.
+
+On iPhone and iPad, the picker can use wheels when space is limited. The iPad app running on Mac always uses wheels.
 
 | Calendar date picker · Light | Calendar date picker · Dark |
 | :---: | :---: |
