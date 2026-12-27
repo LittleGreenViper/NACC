@@ -723,17 +723,6 @@ struct NACC_MainContentView: View {
     
     /* ################################################################## */
     /**
-     This returns a URL string, with a universal URL that will open the app to this date, without invoking the report.
-     */
-    private var _urlString: String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        return String(format: "SLUG-URL-STRING".localizedVariant, dateFormatter.string(from: self.selectedDate))
-    }
-    
-    /* ################################################################## */
-    /**
      Called when the NavBar calendar button is hit.
      We present a custom Calendar Date Entry screen, with a pre-populated state for a yearly repeating all-day event, starting on the cleandate.
      We always use a sheet, becaue it's kind of a "fully modal" screen, and a popover dismisses too easily.
@@ -801,13 +790,12 @@ struct NACC_MainContentView: View {
     
     /* ################################################################## */
     /**
-     Prepares the items to be shared in the share sheet.
-     We add a Report String, Universal URL, and Medallion/Keytag Image.
+     Shares the report with a temporary link to the main screen and the current award image when available.
      */
     private var _reportActivityItems: [Any] {
         var items: [Any] = []
 
-        if let url = URL(string: self._urlString) {
+        if let url = NACC_DeepLink.shareURL(for: self.selectedDate, format: "SLUG-URL-STRING".localizedVariant) {
             items.append(url)
         }
 

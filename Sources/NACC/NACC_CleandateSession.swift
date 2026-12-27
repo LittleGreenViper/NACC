@@ -20,17 +20,66 @@
 
 import Foundation
 
-/* ###################################################################################################################################### */
-// MARK: - Deep Link -
-/* ###################################################################################################################################### */
+/* ################################################################################################################################## */
+// MARK: NACC_DeepLink
+/* ################################################################################################################################## */
 /**
- Parses the existing date/tab query syntax, with an optional `&temp` flag.
+ Parses incoming cleandate links and creates temporary Universal Links for sharing.
  */
 struct NACC_DeepLink {
+    /* ################################################################## */
+    /**
+     The cleandate to display in the recipient's local time zone.
+     */
     let date: Date
+
+    /* ################################################################## */
+    /**
+     The requested recognition tab, or `nil` for the main screen.
+     */
     let tabIndex: Int?
+
+    /* ################################################################## */
+    /**
+     Whether opening the link should preserve the recipient's saved cleandate.
+     */
     let isTemporary: Bool
 
+    /* ################################################################## */
+    /**
+     Uses the same calendar date format for incoming and outgoing links, regardless of device language.
+     */
+    private static var _dateFormatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        formatter.isLenient = false
+        return formatter
+    }
+
+    /* ################################################################## */
+    /**
+     Builds a temporary link so sharing a report never replaces the recipient's saved cleandate.
+
+     - parameters:
+       - date: The cleandate displayed in the report.
+       - tabIndex: The recognition tab to open, or `nil` for the main screen.
+       - format: The Universal Link template with a single placeholder for the date.
+     - returns: The shareable URL, or `nil` if the formatted string is invalid.
+     */
+    static func shareURL(for date: Date, tabIndex: Int? = nil, format: String) -> URL? {
+        let dateURL = String(format: format, Self._dateFormatter.string(from: date))
+        let tab = tabIndex.map { "/\($0)" } ?? ""
+        return URL(string: "\(dateURL)\(tab)&temp")
+    }
+
+    /* ################################################################## */
+    /**
+     Reads a cleandate, optional tab index and optional temporary flag from an incoming link.
+
+     - parameter url: The custom scheme or Universal Link to parse.
+     - returns: A parsed link, or `nil` if the first query item is not a valid cleandate.
+     */
     init?(url: URL) {
         guard let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
               let dateItem = items.first,
@@ -39,10 +88,7 @@ struct NACC_DeepLink {
 
         let components = dateItem.name.split(separator: "/", omittingEmptySubsequences: false)
         let dateString = String(components[0])
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.isLenient = false
+        let formatter = Self._dateFormatter
         guard let date = formatter.date(from: dateString),
               formatter.string(from: date) == dateString
         else { return nil }

@@ -48,7 +48,9 @@ On iPhone and iPad, the picker can use wheels when space is limited. The iPad ap
 
 ### Share or print the report
 
-Tap the action button in the upper left of the main screen. Choose **Share My Cleantime** to open the system share sheet with the report text, a link to the cleandate, and an image of the current award when available. The link can open NACC on an installed device or display the keytag strip in a browser. [Example cleantime link](https://nacc.littlegreenviper.com/?2020-03-17)
+Tap the action button in the upper left of the main screen. Choose **Share My Cleantime** to open the system share sheet with the report text, a link to the cleandate, and an image of the current award when available.
+
+NACC adds `&temp` to every link you share so the recipient can view your report without replacing their saved cleandate. In a browser, the link displays the keytag strip. [Example shared report](https://nacc.littlegreenviper.com/?2020-03-17&temp)
 
 | Share or print options · Light | Share or print options · Dark |
 | :---: | :---: |
@@ -88,7 +90,7 @@ Once you reach 30 days, tap the NACC logo above the report to open **Keytag Arra
 | :---: | :---: |
 | ![Earned medallions arranged in rows in light mode](img/Image23.png) | ![Earned medallions arranged in rows in dark mode](img/Image24.png) |
 
-The action button on the recognition screen opens the system share sheet with the displayed image and a link to that tab. Its available actions include saving the image to Photos and printing.
+The action button on the recognition screen opens the system share sheet with the displayed image and a temporary link to that tab. Its available actions include saving the image to Photos and printing.
 
 ### About NACC
 

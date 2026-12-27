@@ -72,11 +72,9 @@ If you select "Share My Cleantime," you will be presented with a classic Share S
 |:----:|:----:|
 |![Figure 10](Image10.png)|![Figure 12](Image11.png)|
 
-This will include [a Universal Link](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app) to the report. This link will either take you to a Web page, showing keytags, or will open the app, setting the date.
+The share sheet includes [a Universal Link](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app) to the report. NACC adds `&temp` to every shared link so the recipient can view your report without replacing their saved cleandate.
 
-[Here is an example _(`https://nacc.littlegreenviper.com/?2010-03-17`)_](https://nacc.littlegreenviper.com/?2010-03-17)
-
-If you have the app, it will open the app, and set the date to March 17, 2010. If you do not have the app, it will take you to a Web page, showing a keytag strip, denoting the cleantime, and with links to [the app in the App Store](https://littlegreenviper.com/portfolio/nacc/).
+This [example link](https://nacc.littlegreenviper.com/?2010-03-17&temp) opens a temporary report for March 17, 2010 in NACC. In a browser, it shows the keytag strip and a link to the App Store.
 
 ##### Printing the Report
 
@@ -133,7 +131,7 @@ Selecting the logo (above the report) will take you to the Keytag Array Tab.
 
 Selecting the keytag/medallion (under the report) will take you to the results as either medallions, or as the array of keytags.
 
-If you select the action button, you will now be able to print the display, share it (and the report), via [Messages](https://apps.apple.com/us/app/messages/id1146560473), or [Mail](https://apps.apple.com/us/app/mail/id1108187098), or save the image into your Photo Library.
+Use the action button to share the image and a temporary link to the selected tab via [Messages](https://apps.apple.com/us/app/messages/id1146560473) or [Mail](https://apps.apple.com/us/app/mail/id1108187098). You can also print the image or save it to your Photo Library.
 
 ## URL Scheme
 

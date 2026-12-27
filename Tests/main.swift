@@ -18,6 +18,32 @@ final class CleandateSessionTests: XCTestCase {
         }
     }
 
+    /* ################################################################## */
+    /**
+     Checks that each exported link preserves its destination and opens as a temporary report.
+
+     - throws: An XCTest failure if the sample date or a shared link cannot be created or parsed.
+     */
+    func testSharedLinksAlwaysOpenTemporarily() throws {
+        let date = try link("nacc://?2020-03-17").date
+        let format = "https://nacc.littlegreenviper.com/?%@"
+        let destinations: [(Int?, String)] = [
+            (nil, "2020-03-17&temp"),
+            (0, "2020-03-17/0&temp"),
+            (1, "2020-03-17/1&temp"),
+            (2, "2020-03-17/2&temp")
+        ]
+
+        for (tabIndex, query) in destinations {
+            let url = try XCTUnwrap(NACC_DeepLink.shareURL(for: date, tabIndex: tabIndex, format: format))
+            XCTAssertEqual(url.absoluteString, "https://nacc.littlegreenviper.com/?\(query)")
+            let parsed = try XCTUnwrap(NACC_DeepLink(url: url))
+            XCTAssertEqual(parsed.date, date)
+            XCTAssertEqual(parsed.tabIndex, tabIndex)
+            XCTAssertTrue(parsed.isTemporary)
+        }
+    }
+
     func testTemporaryDeepAndUniversalLinksWithEveryTab() throws {
         for prefix in ["nacc://?", "https://nacc.littlegreenviper.com/?"] {
             for tab in [nil, 0, 1, 2] as [Int?] {

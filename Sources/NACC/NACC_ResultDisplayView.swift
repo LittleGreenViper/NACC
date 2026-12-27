@@ -58,22 +58,13 @@ struct NACC_ResultDisplayView: View {
     
     /* ################################################################## */
     /**
-     This returns a URL string, with a universal URL that will open the app to this date, without invoking the report.
-     */
-    private var _urlString: String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        return String(format: "SLUG-URL-STRING".localizedVariant, dateFormatter.string(from: self.selectedDate)) + "/\(self.selectedTab.rawValue)"
-    }
-    
-    /* ################################################################## */
-    /**
-     Returns the items to be shared in the share sheet.
+     Shares the selected tab's image with a temporary link that opens the same tab.
      */
     private var _myActivityItems: [Any] {
         guard let image = self._renderedImages[self.selectedTab],
-              let url = URL(string: self._urlString)
+              let url = NACC_DeepLink.shareURL(for: self.selectedDate,
+                                              tabIndex: self.selectedTab.rawValue,
+                                              format: "SLUG-URL-STRING".localizedVariant)
         else { return [] }
         return [image, url]
     }
