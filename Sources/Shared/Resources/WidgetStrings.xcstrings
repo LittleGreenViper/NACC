@@ -7,49 +7,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provides Parameters for the Widget"
+            "value": "Choose what the NACC widget displays."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legt die Einstellungen für das Widget fest"
+            "value": "Wähle aus, was das NACC-Widget anzeigt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ορίζει τις παραμέτρους του widget"
+            "value": "Επίλεξε τι θα εμφανίζει το widget NACC."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define los parámetros del widget"
+            "value": "Elige qué muestra el widget de NACC."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Définit les paramètres du widget"
+            "value": "Choisis ce qu’affiche le widget NACC."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imposta i parametri del widget"
+            "value": "Scegli cosa mostra il widget di NACC."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define os parâmetros do widget"
+            "value": "Escolha o que o widget do NACC exibe."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Define los parámetros del widget"
+            "value": "Elige qué muestra el widget de NACC."
           }
         }
       }
@@ -60,7 +60,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "NACC Widget Intent"
+            "value": "NACC Widget Settings"
           }
         },
         "de": {
@@ -113,7 +113,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Don’t Show Medallion"
+            "value": "Hide Medallions"
           }
         },
         "de": {
@@ -166,7 +166,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only Show Text"
+            "value": "Show Text Only"
           }
         },
         "de": {
@@ -219,7 +219,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Don’t Show Yellow Background"
+            "value": "Hide Yellow Background"
           }
         },
         "de": {

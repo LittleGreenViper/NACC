@@ -118,7 +118,9 @@ struct NACCWatchAppContentView: View {
     
     /* ################################################################## */
     /**
-     This makes sure that the screen reflects the current state.
+     Refreshes the report and both award images when the displayed dates change.
+
+     - parameter inDates: The cleandate and report date shared by all three Watch pages.
      */
     private func _synchronize(for inDates: _ReportDates) async {
         guard !self.showCleanDatePicker, self._renderedDates != inDates else { return }
@@ -128,7 +130,7 @@ struct NACCWatchAppContentView: View {
 
         async let assets = Self._renderAssets(for: inDates)
         let generated = await Task.detached(priority: .userInitiated) {
-            LGV_UICleantimeDateReportString().naCleantimeText(beginDate: inDates.start, endDate: inDates.end) ?? ""
+            LGV_UICleantimeDateReportString().naCleantimeText(beginDate: inDates.start, endDate: inDates.end) ?? "SLUG-REPORT-UNAVAILABLE".localizedVariant
         }.value
         guard !Task.isCancelled, self.cleanDate == inDates.start else { return }
         self.text = generated
@@ -142,8 +144,8 @@ struct NACCWatchAppContentView: View {
 
     /* ################################################################## */
     /**
-     The main view. It's a swiped-tab view (page selector), with text, keytag, and medallion as choices. The choice is saved persistently.
-     The settings button stays above the pages; its initial clearance scrolls away with the content.
+     Shows the report, the latest keytag or medallion, and the keytag strip. The selected page is saved.
+     The date button stays above the pages while its initial clearance scrolls away with the content.
      */
     var body: some View {
         NavigationStack {
@@ -174,9 +176,9 @@ struct NACCWatchAppContentView: View {
                                     .padding(.bottom, 20)
                                     .frame(width: inGeom.size.width, height: max(0, inGeom.size.height - settingsHeight))
                                     .padding(.top, settingsHeight + inGeom.safeAreaInsets.top)
-                                    .accessibilityLabel("SLUG-TAB-2".localizedVariant)
+                                    .accessibilityLabel(calculator.isOneYearOrMore ? "SLUG-ACC-LATEST-MEDALLION".localizedVariant : "SLUG-ACC-LATEST-KEYTAG".localizedVariant)
                                     .accessibilityValue(self.text)
-                                    .accessibilityHint("SLUG-ACC-Medallions".localizedVariant)
+                                    .accessibilityHint("SLUG-ACC-WATCH-PAGES-HINT".localizedVariant)
                             } else {
                                 ProgressView()
                                     .progressViewStyle(.circular)
@@ -194,6 +196,7 @@ struct NACCWatchAppContentView: View {
                                     Image(uiImage: image)
                                         .accessibilityLabel("SLUG-TAB-1".localizedVariant)
                                         .accessibilityValue(self.text)
+                                        .accessibilityHint("SLUG-ACC-RECOGNITION-SCROLL-HINT".localizedVariant)
                                 }
                                 .accessibilityLabel("SLUG-TAB-1".localizedVariant)
                                 .accessibilityHint("SLUG-ACC-RECOGNITION-SCROLL-HINT".localizedVariant)

@@ -321,31 +321,59 @@ private struct NACC_ChoiceButton: View {
 // MARK: - Date Picker View -
 /* ###################################################################################################################################### */
 #if targetEnvironment(macCatalyst)
-/** Mac Catalyst's calendar header only offers previous and next month navigation. */
+/* ################################################################################################################################## */
+// MARK: NACC_CatalystDateMenus
+/* ################################################################################################################################## */
+/**
+ Allows direct month and year changes alongside the Mac calendar's previous and next buttons.
+ */
 private struct NACC_CatalystDateMenus: View {
+    /* ################################################################## */
+    /**
+     The cleandate shared by both menus and the calendar.
+     */
     @Binding var selectedDate: Date
+
+    /* ################################################################## */
+    /**
+     Limits the choices in partial years and months.
+     */
     let range: NACC_CleandateRange
 
+    /* ################################################################## */
+    /**
+     Updates the chosen component, retaining the day when it is valid in the new month.
+
+     - parameter component: The month or year represented by this menu.
+     - returns: A selection bound to the permitted cleandate range.
+     */
     private func _selection(_ component: Calendar.Component) -> Binding<Int> {
         Binding(get: { self.range.calendar.component(component, from: self.selectedDate) },
                 set: { self.selectedDate = self.range.date(self.selectedDate, setting: component, to: $0) })
     }
 
+    /* ################################################################## */
+    /**
+     Displays the two menus with distinct spoken instructions and their native selection values.
+     */
     var body: some View {
         let year = self._selection(.year)
         let names = self.range.calendar.standaloneMonthSymbols
 
+        // Each menu already announces its title and selection. A separate accessibility label replaces the selected value.
         HStack(spacing: 16) {
             Picker("SLUG-CLEANDATE-MONTH".localizedVariant, selection: self._selection(.month)) {
                 ForEach(self.range.months(in: year.wrappedValue), id: \.self) { month in
                     Text(names[month - 1])
                 }
             }
+            .accessibilityHint("SLUG-ACC-MONTH-HINT".localizedVariant)
             Picker("SLUG-CLEANDATE-YEAR".localizedVariant, selection: year) {
                 ForEach(self.range.years.reversed(), id: \.self) { year in
                     Text(String(year))
                 }
             }
+            .accessibilityHint("SLUG-ACC-YEAR-HINT".localizedVariant)
         }
         .pickerStyle(.menu)
         .fixedSize()
@@ -894,16 +922,16 @@ struct NACC_MainContentView: View {
     
     /* ################################################################## */
     /**
-     This returns a View, containing the main date display, and keytag/medallion display.
-     The user can change the date.
+     Presents the cleandate picker and describes the actual destination of each earned award.
      */
     var body: some View {
+        let cleanTime = LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime
         NavigationStack {
             AppBackground(alignment: .center) {
                 VStack {
                     Group {
                         // This is the top logo. If the user has thirty days or more, tapping on it will bring in the results screen.
-                        if LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isThirtyDaysOrMore {
+                        if cleanTime.isThirtyDaysOrMore {
                             Button {
                                 self.selectedTab = .keytagArray
                                 self.showResult = true
@@ -916,16 +944,17 @@ struct NACC_MainContentView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel("SLUG-ACC-LOGO-LABEL".localizedVariant)
-                            .accessibilityHint("SLUG-ACC-LOGO".localizedVariant)
+                            .accessibilityHint("SLUG-ACC-Keytag-Array".localizedVariant)
                         } else {
                             Image("LaunchLogo")
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: Self._iconSizeInDisplayUnits)
+                                .accessibilityHidden(true)
                         }
                         
                         // If the user has not specified a cleandate, this text item displays a message to that effect.
-                        if !LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneDayOrMore {
+                        if !cleanTime.isOneDayOrMore {
                             Text("SLUG-NO-CLEANDATE-YET".localizedVariant)
                         }
                         
@@ -938,7 +967,7 @@ struct NACC_MainContentView: View {
                             Text(self._report)
                                 .padding(Self._buttonPaddingInDisplayUnits)
                                 .frame(maxWidth: .infinity, alignment: .center)
-                                .foregroundStyle(!LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneDayOrMore ? Color.accentColor : .primary)
+                                .foregroundStyle(cleanTime.isOneDayOrMore ? Color.primary : .accentColor)
                                 .background(.thickMaterial, in: Capsule())
                                 .contentShape(Rectangle())
                         }
@@ -951,16 +980,16 @@ struct NACC_MainContentView: View {
                             .accessibilityHint("SLUG-ACC-COPY-REPORT-HINT".localizedVariant)
                         }
                         ._adaptivePickerPresentation(isPresented: $_showingPicker, selectedDate: $selectedDate)
-                        .accessibilityLabel("SLUG-ACC-REPORT-LABEL".localizedVariant)
-                        .accessibilityValue(self._report)
+                        .accessibilityLabel(cleanTime.isOneDayOrMore ? "SLUG-ACC-REPORT-LABEL".localizedVariant : "SLUG-CLEANDATE-PICKER-TITLE".localizedVariant)
+                        .accessibilityValue(cleanTime.isOneDayOrMore ? self._report : "")
                         .accessibilityHint("SLUG-ACC-REPORT-BUTTON".localizedVariant)
                         
                         // If the user has set a cleandate, then the following is an image, with the user's last earned keytag (under a year), or medallion.
                         // If the user has thirty days or more, tapping on the image brings in the results screen.
                         if let image = self._displayedImage {
-                            if LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isThirtyDaysOrMore {
+                            if cleanTime.isThirtyDaysOrMore {
                                 Button {
-                                    self.selectedTab = LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneYearOrMore ? .medallionArray : .keytagStrip
+                                    self.selectedTab = cleanTime.isOneYearOrMore ? .medallionArray : .keytagStrip
                                     self.showResult = true
                                 } label: {
                                     Image(uiImage: image)
@@ -970,14 +999,15 @@ struct NACC_MainContentView: View {
                                         .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("SLUG-ACC-IMAGE-LABEL".localizedVariant)
+                                .accessibilityLabel(cleanTime.isOneYearOrMore ? "SLUG-ACC-LATEST-MEDALLION".localizedVariant : "SLUG-ACC-LATEST-KEYTAG".localizedVariant)
                                 .accessibilityValue(self._report)
-                                .accessibilityHint("SLUG-ACC-IMAGE".localizedVariant)
+                                .accessibilityHint(cleanTime.isOneYearOrMore ? "SLUG-ACC-Medallions".localizedVariant : "SLUG-ACC-Keytag-Strip".localizedVariant)
                             } else {
                                 Image(uiImage: image)
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: Self._mainImageWidthInDisplayUnits)
+                                    .accessibilityLabel("SLUG-ACC-LATEST-KEYTAG".localizedVariant)
                             }
                         }
                     }
@@ -1007,14 +1037,21 @@ struct NACC_MainContentView: View {
                             #endif
                         }
                         .naccWithoutSharedBackground()
-                        // The calendar button (create an event)
+                        // Plain, explicitly sized buttons preserve the localized labels and hints in the Mac toolbar.
                         ToolbarItem(placement: .navigationBarLeading) {
                             Button {
                                 self._calendarButtonHit()
                             } label: {
                                 Image(systemName: "calendar")
                                     .fontWeight(.light)
+                                    #if targetEnvironment(macCatalyst)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    #endif
                             }
+                            #if targetEnvironment(macCatalyst)
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Color.primary)
+                            #endif
                             .disabled(!self._calendarIsEnabled)
                             .accessibilityLabel("SLUG-ACC-CALENDAR-LABEL".localizedVariant)
                             .accessibilityHint("SLUG-ACC-CALENDAR-BUTTON".localizedVariant)
@@ -1027,7 +1064,14 @@ struct NACC_MainContentView: View {
                             } label: {
                                 Image(systemName: "info.circle")
                                     .fontWeight(.light)
+                                    #if targetEnvironment(macCatalyst)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    #endif
                             }
+                            #if targetEnvironment(macCatalyst)
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Color.primary)
+                            #endif
                             .accessibilityLabel("SLUG-ABOUT".localizedVariant)
                             .accessibilityHint("SLUG-ACC-INFO-BUTTON".localizedVariant)
                         }

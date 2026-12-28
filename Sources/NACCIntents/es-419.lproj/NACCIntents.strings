@@ -4,6 +4,6 @@
 "PSX6yz"                                             = "Mostrar mi tiempo limpio para ${cleandate}";
 "trmFCl"                                             = "Mostrar mi tiempo limpio para ${cleandate}";
 "WQ0Lno"                                             = "Fecha de inicio de tiempo limpio";
-"P2qwDt"                                             = "Indica una fecha posterior al 5 de octubre de 1953.";
+"P2qwDt"                                             = "Indica una fecha de inicio de tiempo limpio desde el 5 de octubre de 1953 hasta hoy, ambos incluidos.";
 "AK3YI7"                                             = "Informe";
 "oaSRoe"                                             = "Mostrar tiempo limpio";

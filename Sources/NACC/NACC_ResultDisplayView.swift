@@ -19,15 +19,16 @@
  */
 
 import SwiftUI
+import UIKit
 import LGV_Cleantime
 import LGV_UICleantime
 import RVS_Generic_Swift_Toolbox
 
-/* ###################################################################################################################################### */
-// MARK: - Result Display View -
-/* ###################################################################################################################################### */
+/* ################################################################################################################################## */
+// MARK: NACC_ResultDisplayView
+/* ################################################################################################################################## */
 /**
- The image results View.
+ Displays and shares the earned keytags and medallions for the selected date.
  */
 struct NACC_ResultDisplayView: View {
     /* ################################################################## */
@@ -71,46 +72,83 @@ struct NACC_ResultDisplayView: View {
 
     /* ################################################################## */
     /**
-     This returns the entire screen, with the tabs.
+     Keeps the pages and the Mac toolbar in sync. Medallions become available at the first anniversary.
+     */
+    private var _availableTabs: [NACC_TabIndexes] {
+        LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneYearOrMore
+            ? [.keytagArray, .keytagStrip, .medallionArray] : [.keytagArray, .keytagStrip]
+    }
+
+    /* ################################################################## */
+    /**
+     Builds a page with the same image binding used for sharing.
+
+     - parameter tab: An available type of recognition.
+     - returns: The corresponding page, or an empty view if no tab is selected.
+     */
+    @ViewBuilder private func _page(for tab: NACC_TabIndexes) -> some View {
+        let image = self.$_renderedImages[tab]
+        switch tab {
+        case .keytagArray:
+            NACC_KeytagArrayTabView(selectedDate: self.selectedDate, image: image)
+        case .keytagStrip:
+            NACC_KeytagStripTabView(selectedDate: self.selectedDate, image: image)
+        case .medallionArray:
+            NACC_MedallionTabView(selectedDate: self.selectedDate, image: image)
+        case .undefined:
+            EmptyView()
+        }
+    }
+
+    /* ################################################################## */
+    /**
+     Combines the recognition pages with sharing and accessible navigation.
      */
     var body: some View {
         TabView(selection: self.$selectedTab) {
-            NACC_KeytagArrayTabView(selectedDate: self.selectedDate, image: self.$_renderedImages[.keytagArray])
-                .tabItem {
-                    Label(NACC_TabIndexes.keytagArray.navigationTitle,
-                          image: NACC_TabIndexes.keytagArray.imageName
-                    )
-                    .accessibilityLabel(NACC_TabIndexes.keytagArray.navigationTitle)
-                    .accessibilityHint("SLUG-ACC-Keytag-Array".localizedVariant)
-                }
-                .tag(NACC_TabIndexes.keytagArray)
-
-            NACC_KeytagStripTabView(selectedDate: self.selectedDate, image: self.$_renderedImages[.keytagStrip])
-                .tabItem {
-                    Label(NACC_TabIndexes.keytagStrip.navigationTitle,
-                          image: NACC_TabIndexes.keytagStrip.imageName
-                    )
-                    .accessibilityLabel(NACC_TabIndexes.keytagStrip.navigationTitle)
-                    .accessibilityHint("SLUG-ACC-Keytag-Strip".localizedVariant)
-                }
-                .tag(NACC_TabIndexes.keytagStrip)
-
-            if LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime.isOneYearOrMore {
-                NACC_MedallionTabView(selectedDate: self.selectedDate, image: self.$_renderedImages[.medallionArray])
+            ForEach(self._availableTabs, id: \.self) { tab in
+                self._page(for: tab)
                     .tabItem {
-                        Label(NACC_TabIndexes.medallionArray.navigationTitle,
-                              image: NACC_TabIndexes.medallionArray.imageName
-                        )
-                        .accessibilityLabel(NACC_TabIndexes.medallionArray.navigationTitle)
-                        .accessibilityHint("SLUG-ACC-Medallions".localizedVariant)
+                        Label(tab.navigationTitle, image: tab.imageName)
+                            .accessibilityLabel(tab.navigationTitle)
+                            .accessibilityHint(tab.accessibilityHint)
                     }
-                    .tag(NACC_TabIndexes.medallionArray)
+                    .tag(tab)
+                    #if targetEnvironment(macCatalyst)
+                    // Catalyst drops per-tab hints when it creates the native segmented control.
+                    .toolbar(.hidden, for: .tabBar)
+                    #endif
             }
         }
         .navigationTitle("SLUG-RESULTS-TITLE".localizedVariant)
         .navigationBarTitleDisplayMode(.inline)
         .modifier(NACC_PlainBackButton())
         .toolbar {
+            #if targetEnvironment(macCatalyst)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HStack(spacing: 0) {
+                    ForEach(self._availableTabs, id: \.self) { tab in
+                        Button {
+                            self.selectedTab = tab
+                        } label: {
+                            Text(tab.navigationTitle)
+                                .padding(.horizontal, 12)
+                                .frame(minHeight: 28)
+                                .contentShape(Capsule())
+                                .background(self.selectedTab == tab ? Color.primary.opacity(0.17) : Color.clear, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.navigationTitle)
+                        .accessibilityHint(tab.accessibilityHint)
+                        .accessibilityAddTraits(self.selectedTab == tab ? .isSelected : [])
+                    }
+                }
+                .padding(3)
+                .background(.regularMaterial, in: Capsule())
+                .fixedSize()
+            }
+            .naccWithoutSharedBackground()
+            #endif
             // The "Action" button
             ToolbarItem(placement: .navigationBarTrailing) {
                 #if targetEnvironment(macCatalyst)
@@ -178,6 +216,19 @@ enum NACC_TabIndexes: Int {
 extension NACC_TabIndexes {
     /* ################################################################## */
     /**
+     Describes the layout opened by each tab. An undefined selection has no visible control.
+     */
+    var accessibilityHint: String {
+        switch self {
+        case .keytagArray: "SLUG-ACC-Keytag-Array".localizedVariant
+        case .keytagStrip: "SLUG-ACC-Keytag-Strip".localizedVariant
+        case .medallionArray: "SLUG-ACC-Medallions".localizedVariant
+        case .undefined: ""
+        }
+    }
+
+    /* ################################################################## */
+    /**
      This returns a string, containing a name to use for the tab.
      */
     var navigationTitle: String {
@@ -229,25 +280,13 @@ fileprivate protocol NACC_TabViewProtocol {
     static var tabImageName: String { get }
 }
 
-/* ###################################################################################################################################### */
-// MARK: - Shared Cleantime Image View -
-/* ###################################################################################################################################### */
+/* ################################################################################################################################## */
+// MARK: NACC_CleantimeRenderedImageView
+/* ################################################################################################################################## */
 /**
- A reusable View that:
-
- - Configures an `LGV_UICleantimeImageViewBase` subclass
- - Waits for it to render into a `UIImage`
- - Shows a spinner until the image is ready
+ Renders the selected recognition for sharing and displays a zoomable preview when the image is ready.
  */
 fileprivate struct NACC_CleantimeRenderedImageView: View {
-    /* ################################################################## */
-    /**
-     The indenting, on either side of the displayed image.
-     */
-    private static let _sideInsetsInDisplayUnits = CGFloat(20)
-
-    @Environment(\.displayScale) private var _displayScale
-    
     /* ################################################################## */
     /**
      The underlying UIKit cleantime view that does the actual drawing.
@@ -266,12 +305,20 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
      */
     let selectedDate: Date
 
-    /** The localized name of the recognition displayed by this view. */
+    /* ################################################################## */
+    /**
+     The localized name of the recognition displayed by this view.
+     */
     let accessibilityLabel: String
 
     /* ################################################################## */
     /**
-     We accept a builder closure that returns a fully-configured cleantime view.
+     Creates the renderer for a recognition tab.
+
+     - parameter selectedDate: The cleandate used for the artwork and its spoken description.
+     - parameter image: The tab's cached image, also used for sharing.
+     - parameter accessibilityLabel: The localized name of this tab's recognition.
+     - parameter makeCleantimeView: Builds the renderer for the selected type of recognition.
      */
     init(selectedDate: Date, image: Binding<UIImage?>, accessibilityLabel: String, makeCleantimeView: () -> LGV_UICleantimeImageViewBase) {
         self.selectedDate = selectedDate
@@ -282,28 +329,15 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
 
     /* ################################################################## */
     /**
-     This returns the rendered image, in a ScrollView, or presents a ProgressView.
+     Shows the zoomable image once the renderer finishes, with a spinner while waiting.
      */
     var body: some View {
         AppBackground(alignment: nil == self.image ? .center : .top) {
             Group {
                 if let image = self.image {
-                    // Keep each source pixel at or below one display pixel, even for downsampled composites.
-                    let maximumWidth = image.size.width * min(1, image.scale / self._displayScale)
-                    ScrollView(.vertical) {
-                        Image(uiImage: image)
-                            .resizable()
-                            .interpolation(.high)
-                            .scaledToFit()
-                            .frame(maxWidth: maximumWidth)
-                            .accessibilityLabel(self.accessibilityLabel)
-                            .accessibilityValue(LGV_UICleantimeDateReportString().naCleantimeText(beginDate: self.selectedDate) ?? "")
-                            .padding(.horizontal, Self._sideInsetsInDisplayUnits)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .accessibilityLabel(self.accessibilityLabel)
-                    .accessibilityHint("SLUG-ACC-RECOGNITION-SCROLL-HINT".localizedVariant)
+                    NACC_ZoomableCleantimeImage(image: image,
+                                                label: self.accessibilityLabel,
+                                                report: LGV_UICleantimeDateReportString().naCleantimeText(beginDate: self.selectedDate) ?? "SLUG-REPORT-UNAVAILABLE".localizedVariant)
                 } else {
                     ProgressView()
                         .progressViewStyle(.circular)
@@ -319,7 +353,7 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
 
     /* ################################################################## */
     /**
-     Sets up the LGV renderer and hooks the callback into our `displayImage` state.
+     Renders the earned awards and saves the complete image in the tab's binding on the main queue.
      */
     private func _prepareRenderer() {
         let calculator = LGV_CleantimeDateCalc(startDate: self.selectedDate).cleanTime
@@ -333,6 +367,219 @@ fileprivate struct NACC_CleantimeRenderedImageView: View {
         }
 
         cleantimeView.layoutSubviews()
+    }
+}
+
+/* ################################################################################################################################## */
+// MARK: NACC_ZoomableCleantimeImage
+/* ################################################################################################################################## */
+/**
+ Gives each recognition tab its own pinch and pan state while keeping the original image available for sharing.
+ */
+fileprivate struct NACC_ZoomableCleantimeImage: UIViewRepresentable {
+    /* ################################################################## */
+    /**
+     The complete keytag or medallion image rendered for this tab.
+     */
+    let image: UIImage
+
+    /* ################################################################## */
+    /**
+     The localized name of the recognition for VoiceOver.
+     */
+    let label: String
+
+    /* ################################################################## */
+    /**
+     The cleantime described by the image, read aloud with its label.
+     */
+    let report: String
+
+    /* ################################################################## */
+    /**
+     Configures pinch and pan gestures and lets users double-tap anywhere in the viewing area to restore the opening view.
+
+     - parameter context: The SwiftUI environment for this tab.
+     - returns: A scroll view that stops at twice the opening size, even during a pinch.
+     */
+    func makeUIView(context: Context) -> ZoomScrollView {
+        let scrollView = ZoomScrollView()
+        scrollView.contentInsetAdjustmentBehavior = .never
+        scrollView.maximumZoomScale = 2
+        scrollView.bouncesZoom = false
+        scrollView.delegate = scrollView
+        scrollView.addSubview(scrollView.imageView)
+        // Long strips can shrink to a small fraction of their original height.
+        scrollView.imageView.layer.minificationFilter = .trilinear
+
+        // A fully zoomed-out keytag strip can be just a few points wide. Include the space beside it.
+        let doubleTap = UITapGestureRecognizer(target: scrollView, action: #selector(ZoomScrollView.resetZoom))
+        doubleTap.numberOfTapsRequired = 2
+        scrollView.addGestureRecognizer(doubleTap)
+
+        // VoiceOver uses double-tap for activation, so offer the same reset in its Actions menu.
+        scrollView.imageView.isAccessibilityElement = true
+        scrollView.imageView.accessibilityCustomActions = [
+            UIAccessibilityCustomAction(name: "SLUG-ACC-RESET-ZOOM".localizedVariant) { [weak scrollView] _ in
+                guard let scrollView else { return false }
+                scrollView.resetZoom()
+                return true
+            }
+        ]
+        return scrollView
+    }
+
+    /* ################################################################## */
+    /**
+     Updates the accessible description without resetting the user's view on unrelated SwiftUI updates.
+
+     - parameter scrollView: The scroll view belonging to this tab.
+     - parameter context: The current SwiftUI environment.
+     */
+    func updateUIView(_ scrollView: ZoomScrollView, context: Context) {
+        scrollView.accessibilityLabel = self.label
+        scrollView.accessibilityHint = "SLUG-ACC-RECOGNITION-ZOOM-HINT".localizedVariant
+        scrollView.imageView.accessibilityLabel = self.label
+        scrollView.imageView.accessibilityValue = self.report
+        scrollView.imageView.accessibilityHint = scrollView.accessibilityHint
+        scrollView.display(self.image)
+    }
+
+    /* ################################################################################################################################## */
+    // MARK: ZoomScrollView
+    /* ################################################################################################################################## */
+    /**
+     Sizes the recognition against the current viewport, including after rotation or a window resize.
+     */
+    final class ZoomScrollView: UIScrollView, UIScrollViewDelegate {
+        /* ################################################################## */
+        /**
+         The only view scaled by a pinch. Its untransformed bounds define 100% zoom.
+         */
+        let imageView = UIImageView()
+
+        /* ################################################################## */
+        /**
+         The horizontal margin on each side of a full-width image at 100%.
+         */
+        private static let _sideInset = CGFloat(20)
+
+        /* ################################################################## */
+        /**
+         The viewport used for the opening position. SwiftUI may supply several sizes as the tab appears.
+         A normal pan changes the bounds origin only and must never move the image back to the end.
+         */
+        private var _viewportSize: CGSize = .zero
+
+        /* ################################################################## */
+        /**
+         The final award is at the bottom of the artwork. Keep shorter images at the top.
+         */
+        private var _openingOffset: CGPoint {
+            CGPoint(x: 0, y: max(0, self.contentSize.height - self.bounds.height))
+        }
+
+        /* ################################################################## */
+        /**
+         Schedules the initial scroll after UIKit has sized the new image and its viewport.
+
+         - parameter image: The complete artwork, which can be passed again during unrelated SwiftUI updates.
+         */
+        func display(_ image: UIImage) {
+            guard self.imageView.image !== image else { return }
+            self.imageView.image = image
+            self._viewportSize = .zero
+            self.zoomScale = 1
+            self.setNeedsLayout()
+        }
+
+        /* ################################################################## */
+        /**
+         Restores the original scale and reveals the final award, even after a pan at 100%.
+         */
+        @objc func resetZoom() {
+            UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.25,
+                           delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+                self.zoomScale = 1
+                self.layoutIfNeeded()
+                self.contentOffset = self._openingOffset
+            }
+        }
+
+        /* ################################################################## */
+        /**
+         Keeps the original width and pixel limit at 100%. Only images taller than the visible area
+         need a smaller minimum scale. Preserve a fully zoomed-out view when the available space changes.
+         */
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            let availableWidth = self.bounds.width - 2 * Self._sideInset
+            guard let image = self.imageView.image, image.size.width > 0, image.size.height > 0,
+                  availableWidth > 0, self.bounds.height > 0 else { return }
+
+            let pixelLimitedWidth = image.size.width * min(1, image.scale / self.traitCollection.displayScale)
+            let width = min(availableWidth, pixelLimitedWidth)
+            let size = CGSize(width: width, height: width * image.size.height / image.size.width)
+            let fitScale = min(1, self.bounds.height / size.height)
+            if self.imageView.bounds.size != size || self.minimumZoomScale != fitScale {
+                let wasFitted = self.zoomScale < 1 && self.zoomScale == self.minimumZoomScale
+                self.imageView.bounds.size = size
+                self.minimumZoomScale = fitScale
+                if wasFitted || self.zoomScale < fitScale {
+                    self.zoomScale = fitScale
+                }
+                self.contentSize = self.imageView.frame.size
+            }
+
+            // Keep narrow strips centered horizontally without changing the vertical scroll position.
+            self.imageView.center = CGPoint(x: max(self.bounds.width, self.contentSize.width) / 2,
+                                            y: self.contentSize.height / 2)
+            if self._viewportSize != self.bounds.size {
+                self._viewportSize = self.bounds.size
+                if self.zoomScale == 1 {
+                    self.contentOffset = self._openingOffset
+                }
+            }
+        }
+
+        #if !targetEnvironment(macCatalyst)
+        /* ################################################################## */
+        /**
+         SwiftUI takes the title and image from a tab label but drops its hint. Set the hints on
+         UIKit's tab items once the page is in its own tab controller, including the iPad tab bar.
+         */
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard self.window != nil else { return }
+
+            // Use the owning controller so a second window never changes this window's tabs.
+            let responders = sequence(first: self as UIResponder, next: { $0.next })
+            guard let controller = responders.first(where: { $0 is UITabBarController }) as? UITabBarController else { return }
+            for (index, item) in (controller.tabBar.items ?? []).enumerated() {
+                guard let tab = NACC_TabIndexes(rawValue: index) else { continue }
+                item.accessibilityLabel = tab.navigationTitle
+                item.accessibilityHint = tab.accessibilityHint
+            }
+            if #available(iOS 18.0, *) {
+                for (index, item) in controller.tabs.enumerated() {
+                    guard let tab = NACC_TabIndexes(rawValue: index) else { continue }
+                    item.accessibilityLabel = tab.navigationTitle
+                    item.accessibilityHint = tab.accessibilityHint
+                }
+            }
+        }
+        #endif
+
+        /* ################################################################## */
+        /**
+         Selects the rendered artwork for UIKit's pinch gesture.
+
+         - parameter scrollView: The scroll view requesting its zoom target.
+         - returns: The image view that can be scaled and panned.
+         */
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? {
+            self.imageView
+        }
     }
 }
 

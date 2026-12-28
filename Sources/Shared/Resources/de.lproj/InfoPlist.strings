@@ -23,11 +23,11 @@
 //|  DO NOT MODIFY ON THIS SIDE OF THE EQUALS  | |   MODIFY THE TEXT ON THIS SIDE TO THE LOCAL LANGUAGE  |*
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
-"NSCalendarsWriteOnlyAccessUsageDescription"         = "Mit dieser App kannst du Kalenderereignisse hinzufügen, die dich an Jahrestage erinnern.";
-"NSCalendarsUsageDescription"                        = "Mit dieser App kannst du Kalenderereignisse hinzufügen, die dich an Jahrestage erinnern.";
-"NSPhotoLibraryUsageDescription"                     = "Mit dieser App kannst du Bilder von Schlüsselanhängern oder Medaillen in deiner Fotomediathek speichern.";
-"NSPhotoLibraryAddUsageDescription"                  = "Mit dieser App kannst du Bilder von Schlüsselanhängern oder Medaillen in deiner Fotomediathek speichern.";
-"NSContactsUsageDescription"                         = "Diese App benötigt Zugriff auf deine Kontakte, um einen Jahrestagstermin auszufüllen. Diese Informationen verlassen dein Gerät nicht und werden von dieser App nicht direkt verwendet.";
+"NSCalendarsWriteOnlyAccessUsageDescription"         = "NACC verwendet den Kalender, um dich jedes Jahr an deinen NA-Jahrestag zu erinnern.";
+"NSCalendarsUsageDescription"                        = "NACC verwendet den Kalender, um dich jedes Jahr an deinen NA-Jahrestag zu erinnern.";
+"NSPhotoLibraryUsageDescription"                     = "Wenn du deine Schlüsselanhänger und Medaillen als Bilder sicherst, legt NACC sie in deiner Fotomediathek ab.";
+"NSPhotoLibraryAddUsageDescription"                  = "Wenn du deine Schlüsselanhänger und Medaillen als Bilder sicherst, legt NACC sie in deiner Fotomediathek ab.";
+"NSContactsUsageDescription"                         = "Der Kalender kann dir Gäste für deinen Jahrestag vorschlagen. NACC greift nicht direkt auf deine Kontakte zu.";
 "InfoScreenCopyrightSiteURL"                         = "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                              = "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                           = "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";

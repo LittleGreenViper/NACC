@@ -57,11 +57,11 @@
 
 // MARK: ABOUT SCREEN
 "SLUG-ABOUT"                                         = "Sobre o NACC";
-"SLUG-APP-INFO-TEXT"                                 = "Este app simples permite calcular seu tempo limpo.\n\nEle não avalia a qualidade da sua recuperação; isso é algo entre você e seu padrinho ou sua madrinha.\n\nDefina a data de início como seu primeiro dia limpo e toque na imagem do chaveiro ou do medalhão para ver todos os chaveiros e medalhões que você conquistou.\n\nSelecione o logotipo acima para abrir uma página da web com instruções detalhadas sobre como usar este app.\n\nOs links abaixo levam aos ajustes do app, à nossa página de privacidade e ao site principal da Little Green Viper LLC.";
+"SLUG-APP-INFO-TEXT"                                 = "O NACC calcula seu tempo limpo. O que esse tempo significa para sua recuperação é algo entre você e seu padrinho ou sua madrinha.\n\nSelecione seu primeiro dia limpo como data de início. A partir de 30 dias, selecione o logotipo ou seu último reconhecimento na tela principal para ver os chaveiros e medalhões que você conquistou.\n\nAfaste ou aproxime dois dedos para ampliar ou reduzir a imagem. Toque duas vezes em qualquer lugar da área de visualização para restaurar o tamanho original e ver seu último reconhecimento.\n\nSelecione o logotipo acima para consultar o guia. Os links abaixo abrem os ajustes do app, nossa política de privacidade e o site da Little Green Viper.";
 "SLUG-OK-BUTTON-TEXT"                                = "OK";
 "SLUG-APP-INFO-VERSION-FORMAT-SMALL"                 = "Versão %@";
 "SLUG-APP-INFO-VERSION-FORMAT"                       = "%@ Versão: %@ (%@)";
-"SLUG-COPYRIGHT-BUTTON"                              = "©2022-2024 Little Green Viper Software Development LLC";
+"SLUG-COPYRIGHT-BUTTON"                              = "©2012-2026, Little Green Viper Software Development LLC";
 "SLUG-PRIVACY-BUTTON"                                = "Privacidade";
 "SLUG-SETTINGS-BUTTON"                               = "Ajustes do app";
 "SLUG-LGV-BUTTON"                                    = "Site";
@@ -92,7 +92,7 @@
 "SLUG-ACC-LOGO"                                      = "Mostra os chaveiros que você conquistou.";
 "SLUG-ACC-DATEPICKER"                                = "Altera sua data de início e recalcula seu tempo limpo.";
 "SLUG-ACC-REPORT-BUTTON"                             = "Abre o seletor de data de início do tempo limpo.";
-"SLUG-ACC-CALENDAR-BUTTON"                           = "Cria um evento de aniversário que se repete todos os anos.";
+"SLUG-ACC-CALENDAR-BUTTON"                           = "Abre um evento anual para seu aniversário que você pode revisar e salvar.";
 "SLUG-ACC-ACTION-BUTTON"                             = "Oferece opções para compartilhar e imprimir seu relatório de tempo limpo.";
 "SLUG-ACC-INFO-BUTTON"                               = "Mostra informações e ajuda sobre o NACC.";
 "SLUG-ACC-IMAGE"                                     = "Mostra os chaveiros ou medalhões que você conquistou.";
@@ -107,7 +107,7 @@
 "SLUG-ACC-Keytag-Array"                              = "Mostra seus chaveiros em fileiras.";
 "SLUG-ACC-Keytag-Strip"                              = "Mostra uma corrente vertical dos seus chaveiros.";
 "SLUG-ACC-Medallions"                                = "Mostra seus medalhões em fileiras.";
-"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Compartilha ou salva a imagem de reconhecimento exibida.";
+"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Abre as opções para compartilhar, salvar ou imprimir a imagem inteira.";
 
 // MARK: App Intents
 
@@ -116,7 +116,7 @@
 "Returns a summary of your cleantime"                = "Retorna um resumo do seu tempo limpo";
 "Enter Your Clean Date"                              = "Insira sua data de início do tempo limpo";
 "You must enter a valid clean date!"                 = "Você deve inserir uma data válida de início do tempo limpo!";
-"SLUG-DISPLAY-CLEANTIME-ACTIVITY-TITLE"              = "Exibir tempo limpo";
+"SLUG-DISPLAY-CLEANTIME-ACTIVITY-TITLE"              = "Mostrar tempo limpo";
 "SLUG-INTENTS-SHORTTITLE"                            = "Tempo limpo de NA";
 
 // MARK: Widget
@@ -125,13 +125,17 @@
 
 // MARK: Accessibility labels and control hints
 "SLUG-ACC-LOGO-LABEL"                                = "Mostrar chaveiros";
+"SLUG-ACC-LATEST-KEYTAG"                             = "Último chaveiro";
+"SLUG-ACC-LATEST-MEDALLION"                          = "Último medalhão";
+"SLUG-ACC-MONTH-HINT"                                = "Altera o mês da data de início do seu tempo limpo.";
+"SLUG-ACC-YEAR-HINT"                                 = "Altera o ano da data de início do seu tempo limpo.";
 "SLUG-ACC-DATEPICKER-LABEL"                          = "Data de início do tempo limpo";
 "SLUG-ACC-REPORT-LABEL"                              = "Relatório de tempo limpo";
 "SLUG-ACC-CALENDAR-LABEL"                            = "Adicionar aniversário ao calendário";
 "SLUG-ACC-ACTION-LABEL"                              = "Compartilhar ou imprimir tempo limpo";
 "SLUG-ACC-IMAGE-LABEL"                               = "Mostrar reconhecimento do tempo limpo";
 "SLUG-ACC-HELP-LABEL"                                = "Ajuda do NACC";
-"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Compartilhar imagem de reconhecimento";
+"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Compartilhar imagem";
 "SLUG-ACC-TODAY-HINT"                                = "Define hoje como sua data de início do tempo limpo.";
 "SLUG-ACC-RESET-HINT"                                = "Restaura a data selecionada quando este seletor foi aberto.";
 "SLUG-ACC-DONE-HINT"                                 = "Fecha o seletor e mantém a data de início selecionada.";
@@ -141,10 +145,12 @@
 "SLUG-ACC-DEFER-CALENDAR-HINT"                       = "Fecha o alerta sem alterar o acesso ao calendário.";
 "SLUG-ACC-WIDGET-HINT"                               = "Abre o NACC para mostrar seu tempo limpo.";
 "SLUG-ACC-REPORT-SCROLL-HINT"                        = "Permite percorrer seu relatório de tempo limpo.";
-"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Permite percorrer os chaveiros ou medalhões que você conquistou.";
+"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Permite percorrer seus chaveiros.";
+"SLUG-ACC-RECOGNITION-ZOOM-HINT"                     = "Você pode ampliar e rolar a imagem. “Redefinir zoom” restaura o tamanho original e mostra o último reconhecimento.";
+"SLUG-ACC-RESET-ZOOM"                                = "Redefinir zoom";
 "SLUG-ACC-ABOUT-SCROLL-HINT"                         = "Permite percorrer as informações sobre o NACC.";
 "SLUG-ACC-WATCH-PAGES-LABEL"                         = "Visualizações do tempo limpo";
-"SLUG-ACC-WATCH-PAGES-HINT"                          = "Escolha a página do relatório, do medalhão ou dos chaveiros.";
+"SLUG-ACC-WATCH-PAGES-HINT"                          = "Alterne entre seu relatório, seu último reconhecimento e sua corrente de chaveiros.";
 "SLUG-REPORT-UNAVAILABLE"                            = "Relatório de tempo limpo indisponível.";
 
 // MARK: Localized report overrides for LGV_UICleantime
@@ -171,3 +177,4 @@
 
 // Navigation
 "SLUG-BACK" = "Voltar";
+"SLUG-ACC-BACK-HINT"                                 = "Volta à tela principal do NACC.";

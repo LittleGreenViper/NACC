@@ -24,7 +24,7 @@
 			<key>INIntentDefaultImageName</key>
 			<string>AppIcon</string>
 			<key>INIntentDescription</key>
-			<string>Displays your cleantime, based on your clean date.</string>
+			<string>Shows your cleantime based on your cleandate.</string>
 			<key>INIntentDescriptionID</key>
 			<string>JIIOVV</string>
 			<key>INIntentLastParameterTag</key>
@@ -52,7 +52,7 @@
 					<key>INIntentParameterCombinationSupportsBackgroundExecution</key>
 					<true/>
 					<key>INIntentParameterCombinationTitle</key>
-					<string>Show my cleantime for ${cleandate}</string>
+					<string>Show My Cleantime for ${cleandate}</string>
 					<key>INIntentParameterCombinationTitleID</key>
 					<string>trmFCl</string>
 				</dict>
@@ -95,7 +95,7 @@
 							<key>INIntentParameterPromptDialogCustom</key>
 							<true/>
 							<key>INIntentParameterPromptDialogFormatString</key>
-							<string>Please provide a date after October 5th, 1953.</string>
+							<string>Enter a cleandate from October 5, 1953 through today.</string>
 							<key>INIntentParameterPromptDialogFormatStringID</key>
 							<string>P2qwDt</string>
 							<key>INIntentParameterPromptDialogType</key>

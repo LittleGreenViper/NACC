@@ -23,11 +23,11 @@
 //|  DO NOT MODIFY ON THIS SIDE OF THE EQUALS  | |   MODIFY THE TEXT ON THIS SIDE TO THE LOCAL LANGUAGE  |*
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
-"NSCalendarsWriteOnlyAccessUsageDescription"         = "Questa app ti permette di aggiungere eventi al calendario per ricordarti le date degli anniversari.";
-"NSCalendarsUsageDescription"                        = "Questa app ti permette di aggiungere eventi al calendario per ricordarti le date degli anniversari.";
-"NSPhotoLibraryUsageDescription"                     = "Questa app ti permette di salvare immagini di portachiavi o medaglioni nella tua libreria foto.";
-"NSPhotoLibraryAddUsageDescription"                  = "Questa app ti permette di salvare immagini di portachiavi o medaglioni nella tua libreria foto.";
-"NSContactsUsageDescription"                         = "Questa app necessita dell’accesso ai tuoi contatti per compilare un evento di anniversario. Queste informazioni non vengono mai inviate al di fuori del tuo dispositivo e non sono usate direttamente dall’app.";
+"NSCalendarsWriteOnlyAccessUsageDescription"         = "NACC usa Calendario per aggiungere un promemoria annuale per il tuo anniversario NA.";
+"NSCalendarsUsageDescription"                        = "NACC usa Calendario per aggiungere un promemoria annuale per il tuo anniversario NA.";
+"NSPhotoLibraryUsageDescription"                     = "Quando scegli di salvare le immagini dei tuoi portachiavi e medaglioni, NACC le aggiunge alla tua libreria fotografica.";
+"NSPhotoLibraryAddUsageDescription"                  = "Quando scegli di salvare le immagini dei tuoi portachiavi e medaglioni, NACC le aggiunge alla tua libreria fotografica.";
+"NSContactsUsageDescription"                         = "Calendario può suggerirti persone da invitare al tuo anniversario. NACC non accede direttamente ai tuoi contatti.";
 "InfoScreenCopyrightSiteURL"                         = "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                              = "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                           = "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";

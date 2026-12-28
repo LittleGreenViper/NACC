@@ -13,7 +13,7 @@ Copyright 2020-2025, Little Green Viper Software Development LLC
 // The button name for the OSS dependency list
 "SLUG-OSS-HEADER"                           =   "Software Dependencies";
 // The header for the source repo link.
-"SLUG-REPO-HEADER"                          =   "App Source Code Repo";
+"SLUG-REPO-HEADER"                          =   "App Source Code Repository";
 
 // MARK: -
 // MARK: - DO NOT TRANSLATE BELOW THIS LINE -

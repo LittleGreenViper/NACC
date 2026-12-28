@@ -23,11 +23,11 @@
 //|  DO NOT MODIFY ON THIS SIDE OF THE EQUALS  | |   MODIFY THE TEXT ON THIS SIDE TO THE LOCAL LANGUAGE  |*
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
-"NSCalendarsWriteOnlyAccessUsageDescription"         = "Η εφαρμογή σού επιτρέπει να προσθέτεις συμβάντα στο ημερολόγιό σου για να σου υπενθυμίζουν τις επετείους σου.";
-"NSCalendarsUsageDescription"                        = "Η εφαρμογή σού επιτρέπει να προσθέτεις συμβάντα στο ημερολόγιό σου για να σου υπενθυμίζουν τις επετείους σου.";
-"NSPhotoLibraryUsageDescription"                     = "Η εφαρμογή σού επιτρέπει να αποθηκεύεις εικόνες μπρελόκ ή μεταλλίων στη βιβλιοθήκη φωτογραφιών σου.";
-"NSPhotoLibraryAddUsageDescription"                  = "Η εφαρμογή σού επιτρέπει να αποθηκεύεις εικόνες μπρελόκ ή μεταλλίων στη βιβλιοθήκη φωτογραφιών σου.";
-"NSContactsUsageDescription"                         = "Η εφαρμογή χρειάζεται πρόσβαση στις επαφές σου για τη συμπλήρωση ενός συμβάντος επετείου. Αυτές οι πληροφορίες δεν αποστέλλονται ποτέ εκτός της συσκευής σου και δεν χρησιμοποιούνται απευθείας από την εφαρμογή.";
+"NSCalendarsWriteOnlyAccessUsageDescription"         = "Το NACC χρησιμοποιεί το Ημερολόγιο για να προσθέσει μια ετήσια υπενθύμιση για την επέτειό σου στα ΝΑ.";
+"NSCalendarsUsageDescription"                        = "Το NACC χρησιμοποιεί το Ημερολόγιο για να προσθέσει μια ετήσια υπενθύμιση για την επέτειό σου στα ΝΑ.";
+"NSPhotoLibraryUsageDescription"                     = "Όταν επιλέγεις να αποθηκεύσεις εικόνες με τα μπρελόκ και τα μετάλλιά σου, το NACC τις αποθηκεύει στη βιβλιοθήκη φωτογραφιών σου.";
+"NSPhotoLibraryAddUsageDescription"                  = "Όταν επιλέγεις να αποθηκεύσεις εικόνες με τα μπρελόκ και τα μετάλλιά σου, το NACC τις αποθηκεύει στη βιβλιοθήκη φωτογραφιών σου.";
+"NSContactsUsageDescription"                         = "Το Ημερολόγιο μπορεί να προτείνει άτομα για να προσκαλέσεις στην επέτειό σου. Το NACC δεν έχει άμεση πρόσβαση στις επαφές σου.";
 "InfoScreenCopyrightSiteURL"                         = "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                              = "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                           = "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";

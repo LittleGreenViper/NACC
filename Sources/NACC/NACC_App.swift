@@ -60,13 +60,26 @@ struct AppBackground<Content: View>: View {
     }
 }
 
-/* ###################################################################################################################################### */
-// MARK: - Navigation Appearance -
-/* ###################################################################################################################################### */
-/** A plain action-colored Back button, shared by the pushed screens. */
+/* ################################################################################################################################## */
+// MARK: NACC_PlainBackButton
+/* ################################################################################################################################## */
+/**
+ Provides the same localized Back button on the About and recognition screens.
+ */
 struct NACC_PlainBackButton: ViewModifier {
+    /* ################################################################## */
+    /**
+     Returns to the main screen in the current navigation stack.
+     */
     @Environment(\.dismiss) private var _dismiss
 
+    /* ################################################################## */
+    /**
+     Replaces the standard Back button while keeping the navigation gestures.
+
+     - parameter content: The pushed screen.
+     - returns: The screen with an accessible Back button in the leading toolbar.
+     */
     func body(content: Content) -> some View {
         content
             .navigationBarBackButtonHidden()
@@ -83,6 +96,7 @@ struct NACC_PlainBackButton: ViewModifier {
                     .buttonStyle(.plain)
                     .foregroundStyle(Color.accentColor)
                     .accessibilityLabel("SLUG-BACK".localizedVariant)
+                    .accessibilityHint("SLUG-ACC-BACK-HINT".localizedVariant)
                 }
                 .naccWithoutSharedBackground()
             }

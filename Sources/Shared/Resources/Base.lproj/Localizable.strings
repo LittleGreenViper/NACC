@@ -31,8 +31,8 @@
 // MARK: WIDGET STUFF
 
 "SLUG-WIDGET-SUBTITLE"                          =   "Calculate Your Cleantime!";
-"SLUG-WIDGET-ENTRY-PROMPT"                      =   "Enter Your Clean Date";
-"SLUG-WIDGET-ENTRY-INVALID"                     =   "You must enter a valid clean date!";
+"SLUG-WIDGET-ENTRY-PROMPT"                      =   "Enter Your Cleandate";
+"SLUG-WIDGET-ENTRY-INVALID"                     =   "You must enter a valid cleandate!";
 
 // MARK: WATCH COMPLICATION DAY COUNTS
 
@@ -41,7 +41,7 @@
 
 // MARK: CLEANDATE SCREEN
 
-"SLUG-NO-CLEANDATE-YET"                         =   "No Cleandate Has Been Set.";
+"SLUG-NO-CLEANDATE-YET"                         =   "No cleandate has been set.";
 "SLUG-CLEANDATE-PICKER-TITLE"                   =   "Select Your Cleandate";
 "SLUG-CLEANDATE-MONTH"                          =   "Month";
 "SLUG-CLEANDATE-YEAR"                           =   "Year";
@@ -55,22 +55,22 @@
 
 "SLUG-CAL-ANNIVERSARY-FORMAT"                   =   "NA Anniversary (%d)";
 "SLUR-ERR-CALENDAR-DENY-ALERT-TITLE"            =   "Calendar Access Needed";
-"SLUR-ERR-CALENDAR-DENY-ALERT-MESSAGE"          =   "To add your anniversary to the Calendar, please allow this app to access your calendars in Settings.";
+"SLUR-ERR-CALENDAR-DENY-ALERT-MESSAGE"          =   "To add your anniversary to the calendar, allow NACC to access your calendars in Settings.";
 "SLUR-ERR-CALENDAR-DENY-ALERT-CANCEL"           =   "Not Now";
 "SLUR-ERR-CALENDAR-DENY-ALERT-SETTINGS"         =   "Open Settings";
 
 // MARK: ABOUT SCREEN
 
 "SLUG-ABOUT"                                    =   "About NACC";
-"SLUG-APP-INFO-TEXT"                            =   "This is a simple app for quantifying your cleantime.\n\nIt says nothing about qualifying your Recovery; That's between you and your sponsor.\n\nSimply set the cleandate to your first day clean, and touch the keytag or medallion image to see all the keytags and medallions that you've earned.\n\nSelect the logo image above, to be taken to a Web page with detailed instructions on using this app.\n\nThe links below, go to the app settings screen, our Privacy page, and the main Little Green Viper LLC Web site.";
+"SLUG-APP-INFO-TEXT"                            =   "NACC calculates your cleantime. What that time means for your Recovery is between you and your sponsor.\n\nSet your cleandate to your first day clean. After 30 days, select the logo or your latest award on the main screen to see the keytags and medallions you’ve earned.\n\nPinch to zoom in or out. Double-tap anywhere in the viewing area to restore the original size and see your latest award.\n\nSelect the logo above for the user guide. The links below open app settings, our privacy policy, and the Little Green Viper website.";
 
 "SLUG-OK-BUTTON-TEXT"                           =   "OK";
 "SLUG-APP-INFO-VERSION-FORMAT-SMALL"            =   "Version %@";
 "SLUG-APP-INFO-VERSION-FORMAT"                  =   "%@ Version: %@ (%@)";
-"SLUG-COPYRIGHT-BUTTON"                         =   "©2022-2024 Little Green Viper Software Development LLC";
+"SLUG-COPYRIGHT-BUTTON"                         =   "©2012-2026, Little Green Viper Software Development LLC";
 "SLUG-PRIVACY-BUTTON"                           =   "Privacy";
 "SLUG-SETTINGS-BUTTON"                          =   "App Settings";
-"SLUG-LGV-BUTTON"                               =   "Web Site";
+"SLUG-LGV-BUTTON"                               =   "Website";
 
 // MARK: THE MAIN RESULTS SCREEN
 
@@ -104,7 +104,7 @@
 "SLUG-ACC-LOGO"                                 =   "Shows your earned keytags.";
 "SLUG-ACC-DATEPICKER"                           =   "Changes your cleandate and recalculates your cleantime.";
 "SLUG-ACC-REPORT-BUTTON"                        =   "Opens the cleandate picker.";
-"SLUG-ACC-CALENDAR-BUTTON"                      =   "Creates an anniversary event that repeats every year.";
+"SLUG-ACC-CALENDAR-BUTTON"                      =   "Opens a yearly anniversary event for you to review and save.";
 "SLUG-ACC-ACTION-BUTTON"                        =   "Offers sharing and printing options for your cleantime report.";
 "SLUG-ACC-INFO-BUTTON"                          =   "Shows information and help for NACC.";
 "SLUG-ACC-IMAGE"                                =   "Shows your earned keytags or medallions.";
@@ -121,17 +121,17 @@
 "SLUG-ACC-Keytag-Array"                         =   "Shows your earned keytags in rows.";
 "SLUG-ACC-Keytag-Strip"                         =   "Shows a vertical chain of your earned keytags.";
 "SLUG-ACC-Medallions"                           =   "Shows your earned medallions in rows.";
-"SLUG-ACC-TABS-ACTION-BUTTON"                   =   "Shares or saves the displayed recognition image.";
+"SLUG-ACC-TABS-ACTION-BUTTON"                   =   "Opens options to share, save, or print the full image.";
 
 // MARK: App Intents
 
 // Calculate Cleantime (String) Intent
 "Calculate Cleantime"                           =   "Calculate My Cleantime";
 "Returns a summary of your cleantime"           =   "Returns a summary of your cleantime";
-"Enter Your Clean Date"                         =   "Enter Your Clean Date";
-"You must enter a valid clean date!"            =   "You must enter a valid clean date!";
+"Enter Your Clean Date"                         =   "Enter Your Cleandate";
+"You must enter a valid clean date!"            =   "You must enter a valid cleandate!";
 
-"SLUG-DISPLAY-CLEANTIME-ACTIVITY-TITLE"         =   "Display Cleantime";
+"SLUG-DISPLAY-CLEANTIME-ACTIVITY-TITLE"         =   "Show Cleantime";
 "SLUG-INTENTS-SHORTTITLE"                       =   "NA Cleantime";
 
 // MARK: Widget
@@ -141,13 +141,17 @@
 // MARK: Accessibility labels and control hints
 
 "SLUG-ACC-LOGO-LABEL"                                = "Show keytags";
+"SLUG-ACC-LATEST-KEYTAG"                             = "Latest keytag";
+"SLUG-ACC-LATEST-MEDALLION"                          = "Latest medallion";
+"SLUG-ACC-MONTH-HINT"                                = "Changes the month of your cleandate.";
+"SLUG-ACC-YEAR-HINT"                                 = "Changes the year of your cleandate.";
 "SLUG-ACC-DATEPICKER-LABEL"                          = "Cleandate";
 "SLUG-ACC-REPORT-LABEL"                              = "Cleantime report";
 "SLUG-ACC-CALENDAR-LABEL"                            = "Add anniversary to calendar";
 "SLUG-ACC-ACTION-LABEL"                              = "Share or print cleantime";
 "SLUG-ACC-IMAGE-LABEL"                               = "Show cleantime recognition";
 "SLUG-ACC-HELP-LABEL"                                = "NACC help";
-"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Share recognition image";
+"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Share image";
 "SLUG-ACC-TODAY-HINT"                                = "Sets your cleandate to today.";
 "SLUG-ACC-RESET-HINT"                                = "Restores the date selected when this picker opened.";
 "SLUG-ACC-DONE-HINT"                                 = "Closes the picker and keeps the selected cleandate.";
@@ -157,15 +161,18 @@
 "SLUG-ACC-DEFER-CALENDAR-HINT"                       = "Closes the alert without changing calendar access.";
 "SLUG-ACC-WIDGET-HINT"                               = "Opens NACC to show your cleantime.";
 "SLUG-ACC-REPORT-SCROLL-HINT"                        = "Scrolls through your cleantime report.";
-"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Scrolls through your earned keytags or medallions.";
+"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Scrolls through your keytags.";
+"SLUG-ACC-RECOGNITION-ZOOM-HINT"                     = "You can zoom and scroll. Reset Zoom restores the original size and shows the last award.";
+"SLUG-ACC-RESET-ZOOM"                                = "Reset Zoom";
 "SLUG-ACC-ABOUT-SCROLL-HINT"                         = "Scrolls through information about NACC.";
 "SLUG-ACC-WATCH-PAGES-LABEL"                         = "Cleantime views";
-"SLUG-ACC-WATCH-PAGES-HINT"                          = "Choose the report, medallion, or keytag page.";
+"SLUG-ACC-WATCH-PAGES-HINT"                          = "Switch between your report, latest award, and keytag strip.";
 "SLUG-REPORT-UNAVAILABLE"                            = "Cleantime report unavailable.";
-"SLUG-COPY-REPORT"                                   = "Copy report";
+"SLUG-COPY-REPORT"                                   = "Copy Report";
 "SLUG-ACC-COPY-REPORT-HINT"                          = "Copies the cleantime report to the clipboard.";
 
 "SLUG-ACC-OPTIONS-SCROLL-HINT" = "Scrolls through the available actions.";
 
 // Navigation
 "SLUG-BACK" = "Back";
+"SLUG-ACC-BACK-HINT"                                 = "Returns to the main NACC screen.";

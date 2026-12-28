@@ -7,49 +7,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select Clean Date"
+            "value": "Select Your Cleandate"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cleandatum wählen"
+            "value": "Wähle dein Cleandatum"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επιλογή ημερομηνίας διακοπής χρήσης"
+            "value": "Επίλεξε την ημερομηνία διακοπής χρήσης"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar fecha de inicio de tiempo limpio"
+            "value": "Selecciona tu fecha de inicio de tiempo limpio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisir la date de début d’abstinence"
+            "value": "Choisis ta date de début d’abstinence"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleziona data di inizio del tempo pulito"
+            "value": "Seleziona la tua data di inizio del tempo pulito"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecionar data de início do tempo limpo"
+            "value": "Selecione sua data de início do tempo limpo"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccionar fecha de inicio de tiempo limpio"
+            "value": "Selecciona tu fecha de inicio de tiempo limpio"
           }
         }
       }

@@ -57,11 +57,11 @@
 
 // MARK: ABOUT SCREEN
 "SLUG-ABOUT"                                         = "Über NACC";
-"SLUG-APP-INFO-TEXT"                                 = "Mit dieser einfachen App kannst du deine Cleanzeit berechnen.\n\nSie sagt nichts über die Qualität deiner Genesung aus; das ist eine Sache zwischen dir und deinem Sponsor.\n\nSetze das Cleandatum auf deinen ersten cleanen Tag und tippe auf das Bild des Schlüsselanhängers oder der Medaille, um alle erreichten Schlüsselanhänger und Medaillen zu sehen.\n\nWähle das Logo oben aus, um eine Webseite mit einer ausführlichen Anleitung für diese App zu öffnen.\n\nDie Links unten führen zu den App-Einstellungen, unserer Datenschutzseite und der Hauptwebsite von Little Green Viper LLC.";
+"SLUG-APP-INFO-TEXT"                                 = "NACC berechnet deine Cleanzeit. Was diese Zeit für deine Genesung bedeutet, ist eine Sache zwischen dir und deinem Sponsor.\n\nGib deinen ersten cleanen Tag als Cleandatum ein. Ab 30 Tagen kannst du auf dem Hauptbildschirm das Logo oder deine neueste Auszeichnung auswählen, um deine Schlüsselanhänger und Medaillen zu sehen.\n\nZiehe zwei Finger auseinander oder zusammen, um zu zoomen. Tippe zweimal auf eine beliebige Stelle im Anzeigebereich, um die ursprüngliche Größe und die letzte Auszeichnung zu sehen.\n\nÜber das Logo oben gelangst du zur Anleitung. Die Links unten öffnen die App-Einstellungen, unsere Datenschutzerklärung und die Website von Little Green Viper.";
 "SLUG-OK-BUTTON-TEXT"                                = "OK";
 "SLUG-APP-INFO-VERSION-FORMAT-SMALL"                 = "Version %@";
 "SLUG-APP-INFO-VERSION-FORMAT"                       = "%@ Version: %@ (%@)";
-"SLUG-COPYRIGHT-BUTTON"                              = "©2022-2024 Little Green Viper Software Development LLC";
+"SLUG-COPYRIGHT-BUTTON"                              = "©2012-2026, Little Green Viper Software Development LLC";
 "SLUG-PRIVACY-BUTTON"                                = "Datenschutz";
 "SLUG-SETTINGS-BUTTON"                               = "App-Einstellungen";
 "SLUG-LGV-BUTTON"                                    = "Website";
@@ -92,7 +92,7 @@
 "SLUG-ACC-LOGO"                                      = "Zeigt deine erreichten Schlüsselanhänger.";
 "SLUG-ACC-DATEPICKER"                                = "Ändert dein Cleandatum und berechnet deine Cleanzeit neu.";
 "SLUG-ACC-REPORT-BUTTON"                             = "Öffnet die Auswahl des Cleandatums.";
-"SLUG-ACC-CALENDAR-BUTTON"                           = "Erstellt einen Jahrestagstermin, der sich jährlich wiederholt.";
+"SLUG-ACC-CALENDAR-BUTTON"                           = "Öffnet einen jährlich wiederkehrenden Termin für deinen Jahrestag zum Prüfen und Sichern.";
 "SLUG-ACC-ACTION-BUTTON"                             = "Bietet Optionen zum Teilen und Drucken deines Cleanzeitberichts.";
 "SLUG-ACC-INFO-BUTTON"                               = "Zeigt Informationen und Hilfe zu NACC.";
 "SLUG-ACC-IMAGE"                                     = "Zeigt deine erreichten Schlüsselanhänger oder Medaillen.";
@@ -107,7 +107,7 @@
 "SLUG-ACC-Keytag-Array"                              = "Zeigt deine erreichten Schlüsselanhänger in Reihen.";
 "SLUG-ACC-Keytag-Strip"                              = "Zeigt eine senkrechte Kette deiner erreichten Schlüsselanhänger.";
 "SLUG-ACC-Medallions"                                = "Zeigt deine erreichten Medaillen in Reihen.";
-"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Teilt oder speichert das angezeigte Bild deiner Auszeichnungen.";
+"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Öffnet Optionen zum Teilen, Sichern oder Drucken des gesamten Bildes.";
 
 // MARK: App Intents
 
@@ -125,13 +125,17 @@
 
 // MARK: Accessibility labels and control hints
 "SLUG-ACC-LOGO-LABEL"                                = "Schlüsselanhänger anzeigen";
+"SLUG-ACC-LATEST-KEYTAG"                             = "Letzter Schlüsselanhänger";
+"SLUG-ACC-LATEST-MEDALLION"                          = "Letzte Medaille";
+"SLUG-ACC-MONTH-HINT"                                = "Ändert den Monat deines Cleandatums.";
+"SLUG-ACC-YEAR-HINT"                                 = "Ändert das Jahr deines Cleandatums.";
 "SLUG-ACC-DATEPICKER-LABEL"                          = "Cleandatum";
 "SLUG-ACC-REPORT-LABEL"                              = "Cleanzeitbericht";
 "SLUG-ACC-CALENDAR-LABEL"                            = "Jahrestag zum Kalender hinzufügen";
 "SLUG-ACC-ACTION-LABEL"                              = "Cleanzeit teilen oder drucken";
 "SLUG-ACC-IMAGE-LABEL"                               = "Auszeichnungen für die Cleanzeit anzeigen";
 "SLUG-ACC-HELP-LABEL"                                = "NACC-Hilfe";
-"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Bild der Auszeichnungen teilen";
+"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Bild teilen";
 "SLUG-ACC-TODAY-HINT"                                = "Setzt dein Cleandatum auf heute.";
 "SLUG-ACC-RESET-HINT"                                = "Stellt das Datum wieder her, das beim Öffnen der Datumsauswahl gewählt war.";
 "SLUG-ACC-DONE-HINT"                                 = "Schließt die Datumsauswahl und behält das gewählte Cleandatum.";
@@ -141,10 +145,12 @@
 "SLUG-ACC-DEFER-CALENDAR-HINT"                       = "Schließt den Hinweis, ohne den Kalenderzugriff zu ändern.";
 "SLUG-ACC-WIDGET-HINT"                               = "Öffnet NACC und zeigt deine Cleanzeit.";
 "SLUG-ACC-REPORT-SCROLL-HINT"                        = "Scrollt durch deinen Cleanzeitbericht.";
-"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Scrollt durch deine erreichten Schlüsselanhänger oder Medaillen.";
+"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Scrollt durch deine Schlüsselanhänger.";
+"SLUG-ACC-RECOGNITION-ZOOM-HINT"                     = "Du kannst zoomen und scrollen. „Zoom zurücksetzen“ stellt die ursprüngliche Größe wieder her und zeigt die letzte Auszeichnung.";
+"SLUG-ACC-RESET-ZOOM"                                = "Zoom zurücksetzen";
 "SLUG-ACC-ABOUT-SCROLL-HINT"                         = "Scrollt durch die Informationen zu NACC.";
 "SLUG-ACC-WATCH-PAGES-LABEL"                         = "Cleanzeitansichten";
-"SLUG-ACC-WATCH-PAGES-HINT"                          = "Wähle den Bericht, die Medaille oder die Schlüsselanhängerseite.";
+"SLUG-ACC-WATCH-PAGES-HINT"                          = "Wechsle zwischen deinem Bericht, deiner neuesten Auszeichnung und der Schlüsselanhängerkette.";
 "SLUG-REPORT-UNAVAILABLE"                            = "Cleanzeitbericht nicht verfügbar.";
 
 // MARK: Localized report overrides for LGV_UICleantime
@@ -171,3 +177,4 @@
 
 // Navigation
 "SLUG-BACK" = "Zurück";
+"SLUG-ACC-BACK-HINT"                                 = "Kehrt zum Hauptbildschirm von NACC zurück.";

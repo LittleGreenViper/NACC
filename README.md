@@ -78,6 +78,10 @@ Tap the calendar button beside the action button and allow calendar access if pr
 
 Once you reach 30 days, tap the NACC logo above the report to open **Keytag Array**. Tap the award below the report to open **Keytag Strip** before the first anniversary or **Medallions** once you reach one year. Use the tabs on the **Cleantime Recognition** screen to switch views.
 
+Each tab opens with the last keytag or medallion in view. Spread two fingers to enlarge the image up to 200% of its opening size. Drag to see another part of the image, or pinch in until the whole image fits on screen.
+
+Double-tap anywhere in the viewing area, including the empty space around the image, to restore the opening size and return to the last award. This also works after scrolling without zooming. With VoiceOver, choose **Reset Zoom** from the image’s actions. Sharing and printing always use the full image.
+
 | Keytag Array · Light | Keytag Array · Dark |
 | :---: | :---: |
 | ![Earned keytags arranged in rows in light mode](img/Image19.png) | ![Earned keytags arranged in rows in dark mode](img/Image20.png) |
@@ -94,7 +98,7 @@ The action button on the recognition screen opens the system share sheet with th
 
 ### About NACC
 
-Tap the info button in the upper right of the main screen to open **About NACC**. Tap the logo there for the user guide. The links along the bottom open **App Settings**, the **Privacy** policy, and the Little Green Viper **Web Site**.
+Tap the info button in the upper right of the main screen to open **About NACC**. Tap the logo there for the user guide. The links along the bottom open **App Settings**, the **Privacy** policy, and the Little Green Viper **Website**.
 
 | About NACC · Light | About NACC · Dark |
 | :---: | :---: |

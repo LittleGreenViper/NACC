@@ -196,7 +196,7 @@ struct NACCWatchComplication: Widget {
         StaticConfiguration(kind: kind, provider: NACCWatchComplicationProvider()) { inEntry in
             NACCWatchComplicationEntryView(entry: inEntry)
         }
-        .configurationDisplayName("NACC")
+        .configurationDisplayName("SLUG-WIDGET-NAME".localizedVariant)
         .description("SLUG-WIDGET-SUBTITLE".localizedVariant)
         .supportedFamilies([.accessoryInline,
                             .accessoryCircular,

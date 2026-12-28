@@ -57,11 +57,11 @@
 
 // MARK: ABOUT SCREEN
 "SLUG-ABOUT"                                         = "Acerca de NACC";
-"SLUG-APP-INFO-TEXT"                                 = "Esta sencilla app te permite calcular tu tiempo limpio.\n\nNo evalúa la calidad de tu recuperación; eso es algo entre tú y tu padrino o madrina.\n\nEstablece como fecha de inicio tu primer día limpio y toca la imagen del llavero o medallón para ver todos los llaveros y medallones que has conseguido.\n\nSelecciona el logotipo de arriba para abrir una página web con instrucciones detalladas sobre el uso de esta app.\n\nLos enlaces de abajo llevan a los configuración de la app, a nuestra página de privacidad y al sitio web principal de Little Green Viper LLC.";
+"SLUG-APP-INFO-TEXT"                                 = "NACC calcula tu tiempo limpio. Lo que ese tiempo significa para tu recuperación es algo entre tú y tu padrino o madrina.\n\nSelecciona tu primer día limpio como fecha de inicio. A partir de los 30 días, elige el logotipo o tu último reconocimiento en la pantalla principal para ver los llaveros y medallones que has ganado.\n\nSepara o junta dos dedos para ampliar o reducir la imagen. Toca dos veces en cualquier parte del área de visualización para recuperar el tamaño original y ver tu último reconocimiento.\n\nSelecciona el logotipo de arriba para consultar la guía de uso. Los enlaces de abajo abren la configuración de la app, nuestra política de privacidad y el sitio web de Little Green Viper.";
 "SLUG-OK-BUTTON-TEXT"                                = "Aceptar";
 "SLUG-APP-INFO-VERSION-FORMAT-SMALL"                 = "Versión %@";
 "SLUG-APP-INFO-VERSION-FORMAT"                       = "%@ Versión: %@ (%@)";
-"SLUG-COPYRIGHT-BUTTON"                              = "©2022-2024 Little Green Viper Software Development LLC";
+"SLUG-COPYRIGHT-BUTTON"                              = "©2012-2026, Little Green Viper Software Development LLC";
 "SLUG-PRIVACY-BUTTON"                                = "Privacidad";
 "SLUG-SETTINGS-BUTTON"                               = "Configuración de la app";
 "SLUG-LGV-BUTTON"                                    = "Sitio web";
@@ -92,7 +92,7 @@
 "SLUG-ACC-LOGO"                                      = "Muestra los llaveros que has conseguido.";
 "SLUG-ACC-DATEPICKER"                                = "Cambia tu fecha de inicio y vuelve a calcular tu tiempo limpio.";
 "SLUG-ACC-REPORT-BUTTON"                             = "Abre el selector de fecha de inicio de tiempo limpio.";
-"SLUG-ACC-CALENDAR-BUTTON"                           = "Crea un evento de aniversario que se repite cada año.";
+"SLUG-ACC-CALENDAR-BUTTON"                           = "Abre un evento anual para tu aniversario que puedes revisar y guardar.";
 "SLUG-ACC-ACTION-BUTTON"                             = "Ofrece opciones para compartir e imprimir tu informe de tiempo limpio.";
 "SLUG-ACC-INFO-BUTTON"                               = "Muestra información y ayuda de NACC.";
 "SLUG-ACC-IMAGE"                                     = "Muestra los llaveros o medallones que has conseguido.";
@@ -107,7 +107,7 @@
 "SLUG-ACC-Keytag-Array"                              = "Muestra tus llaveros en filas.";
 "SLUG-ACC-Keytag-Strip"                              = "Muestra una cadena vertical de tus llaveros.";
 "SLUG-ACC-Medallions"                                = "Muestra tus medallones en filas.";
-"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Comparte o guarda la imagen de reconocimiento mostrada.";
+"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Abre las opciones para compartir, guardar o imprimir la imagen completa.";
 
 // MARK: App Intents
 
@@ -125,13 +125,17 @@
 
 // MARK: Accessibility labels and control hints
 "SLUG-ACC-LOGO-LABEL"                                = "Mostrar llaveros";
+"SLUG-ACC-LATEST-KEYTAG"                             = "Último llavero";
+"SLUG-ACC-LATEST-MEDALLION"                          = "Último medallón";
+"SLUG-ACC-MONTH-HINT"                                = "Cambia el mes de tu fecha de inicio de tiempo limpio.";
+"SLUG-ACC-YEAR-HINT"                                 = "Cambia el año de tu fecha de inicio de tiempo limpio.";
 "SLUG-ACC-DATEPICKER-LABEL"                          = "Fecha de inicio de tiempo limpio";
 "SLUG-ACC-REPORT-LABEL"                              = "Informe de tiempo limpio";
 "SLUG-ACC-CALENDAR-LABEL"                            = "Agregar aniversario al calendario";
 "SLUG-ACC-ACTION-LABEL"                              = "Compartir o imprimir tiempo limpio";
 "SLUG-ACC-IMAGE-LABEL"                               = "Mostrar reconocimiento del tiempo limpio";
 "SLUG-ACC-HELP-LABEL"                                = "Ayuda de NACC";
-"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Compartir imagen de reconocimiento";
+"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Compartir imagen";
 "SLUG-ACC-TODAY-HINT"                                = "Establece hoy como tu fecha de inicio de tiempo limpio.";
 "SLUG-ACC-RESET-HINT"                                = "Restaura la fecha seleccionada al abrir este selector.";
 "SLUG-ACC-DONE-HINT"                                 = "Cierra el selector y conserva la fecha de inicio seleccionada.";
@@ -141,10 +145,12 @@
 "SLUG-ACC-DEFER-CALENDAR-HINT"                       = "Cierra el aviso sin cambiar el acceso al calendario.";
 "SLUG-ACC-WIDGET-HINT"                               = "Abre NACC para mostrar tu tiempo limpio.";
 "SLUG-ACC-REPORT-SCROLL-HINT"                        = "Permite desplazarte por tu informe de tiempo limpio.";
-"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Permite desplazarte por los llaveros o medallones que has conseguido.";
+"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Permite desplazarte por tus llaveros.";
+"SLUG-ACC-RECOGNITION-ZOOM-HINT"                     = "Puedes ampliar la imagen y desplazarte por ella. «Restablecer el zoom» recupera el tamaño original y muestra el último reconocimiento.";
+"SLUG-ACC-RESET-ZOOM"                                = "Restablecer el zoom";
 "SLUG-ACC-ABOUT-SCROLL-HINT"                         = "Permite desplazarte por la información de NACC.";
 "SLUG-ACC-WATCH-PAGES-LABEL"                         = "Vistas de tiempo limpio";
-"SLUG-ACC-WATCH-PAGES-HINT"                          = "Elige la página de informe, medallón o llaveros.";
+"SLUG-ACC-WATCH-PAGES-HINT"                          = "Alterna entre tu informe, tu último reconocimiento y tu cadena de llaveros.";
 "SLUG-REPORT-UNAVAILABLE"                            = "El informe de tiempo limpio no está disponible.";
 
 // MARK: Localized report overrides for LGV_UICleantime
@@ -171,3 +177,4 @@
 
 // Navigation
 "SLUG-BACK" = "Atrás";
+"SLUG-ACC-BACK-HINT"                                 = "Vuelve a la pantalla principal de NACC.";

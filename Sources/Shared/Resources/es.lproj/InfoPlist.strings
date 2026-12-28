@@ -23,11 +23,11 @@
 //|  DO NOT MODIFY ON THIS SIDE OF THE EQUALS  | |   MODIFY THE TEXT ON THIS SIDE TO THE LOCAL LANGUAGE  |*
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
-"NSCalendarsWriteOnlyAccessUsageDescription"         = "Esta app te permite añadir eventos a tu calendario para recordarte las fechas de tus aniversarios.";
-"NSCalendarsUsageDescription"                        = "Esta app te permite añadir eventos a tu calendario para recordarte las fechas de tus aniversarios.";
-"NSPhotoLibraryUsageDescription"                     = "Esta app te permite guardar imágenes de llaveros o medallones en tu fototeca.";
-"NSPhotoLibraryAddUsageDescription"                  = "Esta app te permite guardar imágenes de llaveros o medallones en tu fototeca.";
-"NSContactsUsageDescription"                         = "Esta app necesita acceso a tus contactos para completar un evento de aniversario. Esta información nunca sale de tu dispositivo y la app no la utiliza directamente.";
+"NSCalendarsWriteOnlyAccessUsageDescription"         = "NACC usa Calendario para añadir un recordatorio anual de tu aniversario de NA.";
+"NSCalendarsUsageDescription"                        = "NACC usa Calendario para añadir un recordatorio anual de tu aniversario de NA.";
+"NSPhotoLibraryUsageDescription"                     = "Cuando eliges guardar imágenes de tus llaveros y medallones, NACC las guarda en tu fototeca.";
+"NSPhotoLibraryAddUsageDescription"                  = "Cuando eliges guardar imágenes de tus llaveros y medallones, NACC las guarda en tu fototeca.";
+"NSContactsUsageDescription"                         = "Calendario puede sugerir personas para invitar a tu aniversario. NACC no accede directamente a tus contactos.";
 "InfoScreenCopyrightSiteURL"                         = "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                              = "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                           = "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";

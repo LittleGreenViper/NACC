@@ -24,11 +24,11 @@
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
 
-"NSCalendarsWriteOnlyAccessUsageDescription"    =   "This app allows you to add events to your calendar, to remind you of anniversary dates.";
-"NSCalendarsUsageDescription"                   =   "This app allows you to add events to your calendar, to remind you of anniversary dates.";
-"NSPhotoLibraryUsageDescription"                =   "This app allows you to save images of keytags or medallions to your Photo Library.";
-"NSPhotoLibraryAddUsageDescription"             =   "This app allows you to save images of keytags or medallions to your Photo Library.";
-"NSContactsUsageDescription"                    =   "This app needs access to your contacts, in order to fill out an anniversary event. This information is never sent outside of your computer, and is not directly used by this app.";
+"NSCalendarsWriteOnlyAccessUsageDescription"    =   "NACC uses Calendar to add a yearly reminder for your NA anniversary.";
+"NSCalendarsUsageDescription"                   =   "NACC uses Calendar to add a yearly reminder for your NA anniversary.";
+"NSPhotoLibraryUsageDescription"                =   "NACC saves images of your keytags and medallions to your photo library when you choose to save them.";
+"NSPhotoLibraryAddUsageDescription"             =   "NACC saves images of your keytags and medallions to your photo library when you choose to save them.";
+"NSContactsUsageDescription"                    =   "Calendar can suggest people to invite to your anniversary event. NACC does not access your contacts directly.";
 "InfoScreenCopyrightSiteURL"                    =   "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                         =   "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                      =   "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";

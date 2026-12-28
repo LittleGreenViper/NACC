@@ -57,11 +57,11 @@
 
 // MARK: ABOUT SCREEN
 "SLUG-ABOUT"                                         = "À propos de NACC";
-"SLUG-APP-INFO-TEXT"                                 = "Cette app simple te permet de calculer ton temps d’abstinence.\n\nElle n’évalue pas la qualité de ton rétablissement ; cela reste entre toi et ton parrain ou ta marraine.\n\nDéfinis la date de début d’abstinence sur ton premier jour d’abstinence, puis touche l’image du porte-clés ou du médaillon pour voir tous les porte-clés et médaillons que tu as obtenus.\n\nSélectionne le logo ci-dessus pour ouvrir une page web contenant des instructions détaillées sur l’utilisation de cette app.\n\nLes liens ci-dessous mènent aux réglages de l’app, à notre page de confidentialité et au site web principal de Little Green Viper LLC.";
+"SLUG-APP-INFO-TEXT"                                 = "NACC calcule ton temps d’abstinence. Ce que ce temps signifie pour ton rétablissement reste entre toi et ton parrain ou ta marraine.\n\nChoisis ton premier jour d’abstinence comme date de début. À partir de 30 jours, sélectionne le logo ou ta dernière récompense sur l’écran principal pour voir les porte-clés et les médaillons que tu as gagnés.\n\nÉcarte ou rapproche deux doigts pour zoomer. Touche deux fois n’importe où dans la zone d’affichage pour rétablir la taille d’origine et voir ta dernière récompense.\n\nSélectionne le logo ci-dessus pour consulter le guide. Les liens ci-dessous ouvrent les réglages de l’app, notre politique de confidentialité et le site web de Little Green Viper.";
 "SLUG-OK-BUTTON-TEXT"                                = "OK";
 "SLUG-APP-INFO-VERSION-FORMAT-SMALL"                 = "Version %@";
 "SLUG-APP-INFO-VERSION-FORMAT"                       = "%@ Version : %@ (%@)";
-"SLUG-COPYRIGHT-BUTTON"                              = "©2022-2024 Little Green Viper Software Development LLC";
+"SLUG-COPYRIGHT-BUTTON"                              = "©2012-2026, Little Green Viper Software Development LLC";
 "SLUG-PRIVACY-BUTTON"                                = "Confidentialité";
 "SLUG-SETTINGS-BUTTON"                               = "Réglages de l’app";
 "SLUG-LGV-BUTTON"                                    = "Site web";
@@ -92,7 +92,7 @@
 "SLUG-ACC-LOGO"                                      = "Affiche les porte-clés que tu as obtenus.";
 "SLUG-ACC-DATEPICKER"                                = "Modifie ta date de début d’abstinence et recalcule ton temps d’abstinence.";
 "SLUG-ACC-REPORT-BUTTON"                             = "Ouvre le sélecteur de date de début d’abstinence.";
-"SLUG-ACC-CALENDAR-BUTTON"                           = "Crée un événement anniversaire qui se répète chaque année.";
+"SLUG-ACC-CALENDAR-BUTTON"                           = "Ouvre un évènement annuel pour ton anniversaire que tu peux vérifier et enregistrer.";
 "SLUG-ACC-ACTION-BUTTON"                             = "Propose des options de partage et d’impression de ton rapport de temps d’abstinence.";
 "SLUG-ACC-INFO-BUTTON"                               = "Affiche des informations et de l’aide sur NACC.";
 "SLUG-ACC-IMAGE"                                     = "Affiche les porte-clés ou médaillons que tu as obtenus.";
@@ -107,7 +107,7 @@
 "SLUG-ACC-Keytag-Array"                              = "Affiche tes porte-clés en rangées.";
 "SLUG-ACC-Keytag-Strip"                              = "Affiche une chaîne verticale de tes porte-clés.";
 "SLUG-ACC-Medallions"                                = "Affiche tes médaillons en rangées.";
-"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Partage ou enregistre l’image de reconnaissance affichée.";
+"SLUG-ACC-TABS-ACTION-BUTTON"                        = "Ouvre les options de partage, d’enregistrement et d’impression de l’image entière.";
 
 // MARK: App Intents
 
@@ -125,13 +125,17 @@
 
 // MARK: Accessibility labels and control hints
 "SLUG-ACC-LOGO-LABEL"                                = "Afficher les porte-clés";
+"SLUG-ACC-LATEST-KEYTAG"                             = "Dernier porte-clés";
+"SLUG-ACC-LATEST-MEDALLION"                          = "Dernier médaillon";
+"SLUG-ACC-MONTH-HINT"                                = "Modifie le mois de ta date de début d’abstinence.";
+"SLUG-ACC-YEAR-HINT"                                 = "Modifie l’année de ta date de début d’abstinence.";
 "SLUG-ACC-DATEPICKER-LABEL"                          = "Date de début d’abstinence";
 "SLUG-ACC-REPORT-LABEL"                              = "Rapport de temps d’abstinence";
 "SLUG-ACC-CALENDAR-LABEL"                            = "Ajouter l’anniversaire au calendrier";
 "SLUG-ACC-ACTION-LABEL"                              = "Partager ou imprimer le temps d’abstinence";
 "SLUG-ACC-IMAGE-LABEL"                               = "Afficher la reconnaissance du temps d’abstinence";
 "SLUG-ACC-HELP-LABEL"                                = "Aide NACC";
-"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Partager l’image de reconnaissance";
+"SLUG-ACC-SHARE-IMAGE-LABEL"                         = "Partager l’image";
 "SLUG-ACC-TODAY-HINT"                                = "Définit aujourd’hui comme date de début d’abstinence.";
 "SLUG-ACC-RESET-HINT"                                = "Rétablit la date sélectionnée à l’ouverture de ce sélecteur.";
 "SLUG-ACC-DONE-HINT"                                 = "Ferme le sélecteur et conserve la date de début d’abstinence choisie.";
@@ -141,10 +145,12 @@
 "SLUG-ACC-DEFER-CALENDAR-HINT"                       = "Ferme l’alerte sans modifier l’accès au calendrier.";
 "SLUG-ACC-WIDGET-HINT"                               = "Ouvre NACC pour afficher ton temps d’abstinence.";
 "SLUG-ACC-REPORT-SCROLL-HINT"                        = "Permet de faire défiler ton rapport de temps d’abstinence.";
-"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Permet de faire défiler les porte-clés ou médaillons que tu as obtenus.";
+"SLUG-ACC-RECOGNITION-SCROLL-HINT"                   = "Fait défiler tes porte-clés.";
+"SLUG-ACC-RECOGNITION-ZOOM-HINT"                     = "Tu peux zoomer et faire défiler l’image. « Réinitialiser le zoom » rétablit la taille d’origine et affiche la dernière récompense.";
+"SLUG-ACC-RESET-ZOOM"                                = "Réinitialiser le zoom";
 "SLUG-ACC-ABOUT-SCROLL-HINT"                         = "Permet de faire défiler les informations sur NACC.";
 "SLUG-ACC-WATCH-PAGES-LABEL"                         = "Vues du temps d’abstinence";
-"SLUG-ACC-WATCH-PAGES-HINT"                          = "Choisis la page du rapport, du médaillon ou des porte-clés.";
+"SLUG-ACC-WATCH-PAGES-HINT"                          = "Passe de ton rapport à ta dernière récompense ou à ta chaîne de porte-clés.";
 "SLUG-REPORT-UNAVAILABLE"                            = "Rapport de temps d’abstinence indisponible.";
 
 // MARK: Localized report overrides for LGV_UICleantime
@@ -171,3 +177,4 @@
 
 // Navigation
 "SLUG-BACK" = "Retour";
+"SLUG-ACC-BACK-HINT"                                 = "Revient à l’écran principal de NACC.";

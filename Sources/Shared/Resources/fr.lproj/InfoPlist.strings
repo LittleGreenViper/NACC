@@ -23,11 +23,11 @@
 //|  DO NOT MODIFY ON THIS SIDE OF THE EQUALS  | |   MODIFY THE TEXT ON THIS SIDE TO THE LOCAL LANGUAGE  |*
 // --------------------------------------------   ------------------------------------------------------- *
 //********************************************** **********************************************************
-"NSCalendarsWriteOnlyAccessUsageDescription"         = "Cette app te permet d’ajouter des événements à ton calendrier pour te rappeler tes dates anniversaires.";
-"NSCalendarsUsageDescription"                        = "Cette app te permet d’ajouter des événements à ton calendrier pour te rappeler tes dates anniversaires.";
-"NSPhotoLibraryUsageDescription"                     = "Cette app te permet d’enregistrer des images de porte-clés ou de médaillons dans ta photothèque.";
-"NSPhotoLibraryAddUsageDescription"                  = "Cette app te permet d’enregistrer des images de porte-clés ou de médaillons dans ta photothèque.";
-"NSContactsUsageDescription"                         = "Cette app a besoin d’accéder à tes contacts pour compléter un événement anniversaire. Ces informations ne quittent jamais ton appareil et ne sont pas utilisées directement par cette app.";
+"NSCalendarsWriteOnlyAccessUsageDescription"         = "NACC utilise Calendrier pour ajouter un rappel annuel de ton anniversaire NA.";
+"NSCalendarsUsageDescription"                        = "NACC utilise Calendrier pour ajouter un rappel annuel de ton anniversaire NA.";
+"NSPhotoLibraryUsageDescription"                     = "Quand tu choisis d’enregistrer des images de tes porte-clés et de tes médaillons, NACC les ajoute à ta photothèque.";
+"NSPhotoLibraryAddUsageDescription"                  = "Quand tu choisis d’enregistrer des images de tes porte-clés et de tes médaillons, NACC les ajoute à ta photothèque.";
+"NSContactsUsageDescription"                         = "Calendrier peut te suggérer des personnes à inviter à ton anniversaire. NACC n’accède pas directement à tes contacts.";
 "InfoScreenCopyrightSiteURL"                         = "https://littlegreenviper.com";
 "InfoScreenHelpSiteURL"                              = "https://littlegreenviper.com/portfolio/nacc/";
 "InfoScreenPrivacySiteURL"                           = "https://littlegreenviper.com/welcome-to-little-green-viper/privacy/app-privacy/";
